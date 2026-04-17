@@ -300,61 +300,75 @@ const onFinishFailed = (errorInfo) => {
 </script>
 
 <style scoped>
+/**
+ * ================================================================================
+ * ContactView.vue - 联系我们页面优化（自然和谐版）
+ * ================================================================================
+ */
+
 .contact-page {
   min-height: 100vh;
-  background: linear-gradient(135deg, #f8faf3 0%, #ffffff 50%, #fef9e6 100%);
-  padding: 60px 40px;
-  font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--white) 100%);
+  padding: var(--spacing-12) var(--spacing-8);
 }
 
 .main-container {
   max-width: 1400px;
   margin: 0 auto;
+  animation: fadeInUp 0.6s ease-out;
 }
 
-/* 页面标题 */
+/* 页面标题区域 - 应用渐变效果 */
 .page-header {
   text-align: center;
-  margin-bottom: 60px;
-  position: relative;
+  margin-bottom: var(--spacing-12);
 }
 
 .page-title {
-  font-size: 3.5rem;
-  font-weight: 800;
-  background: linear-gradient(135deg, #597737 0%, #7da058 100%);
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-weight: var(--font-weight-extrabold);
+  background: var(--primary-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  letter-spacing: 2px;
-  margin: 0 0 20px 0;
-  text-shadow: 0 2px 4px rgba(89, 119, 55, 0.1);
+  letter-spacing: -0.5px;
+  margin: 0 0 var(--spacing-3) 0;
+  animation: titleReveal 0.8s ease-out;
+}
+
+@keyframes titleReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .page-subtitle {
-  font-size: 1.15rem;
-  color: #6b7280;
-  line-height: 1.8;
+  font-size: var(--font-size-lg);
+  color: var(--text-secondary);
+  line-height: var(--line-height-relaxed);
   max-width: 700px;
   margin: 0 auto;
-  font-weight: 400;
 }
 
-/* 快速联系方式 */
+/* 快速联系方式 - 增强卡片效果 */
 .quick-contact-section {
-  margin-bottom: 48px;
+  margin-bottom: var(--spacing-12);
 }
 
 .quick-contact-card {
-  border-radius: 20px;
+  border-radius: var(--radius-xl);
   border: none;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  background: #ffffff;
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-base);
+  background: var(--white);
   overflow: hidden;
   position: relative;
+  height: 100%;
 }
 
 .quick-contact-card::before {
@@ -364,9 +378,9 @@ const onFinishFailed = (errorInfo) => {
   left: 0;
   right: 0;
   height: 4px;
-  background: linear-gradient(90deg, #597737 0%, #7da058 100%);
+  background: var(--primary-gradient);
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity var(--transition-base);
 }
 
 .quick-contact-card:hover::before {
@@ -374,151 +388,168 @@ const onFinishFailed = (errorInfo) => {
 }
 
 .quick-contact-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 12px 32px rgba(89, 119, 55, 0.15);
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-xl);
 }
 
 :deep(.quick-contact-card .ant-card-body) {
-  padding: 32px;
+  padding: var(--spacing-8);
   text-align: center;
 }
 
 .card-icon-wrapper {
-  width: 80px;
-  height: 80px;
-  margin: 0 auto 20px;
-  background: linear-gradient(135deg, #f0f7e6 0%, #e8f0d8 100%);
-  border-radius: 50%;
+  width: 88px;
+  height: 88px;
+  margin: 0 auto var(--spacing-5);
+  background: linear-gradient(135deg, var(--primary-50) 0%, var(--primary-100) 100%);
+  border-radius: var(--radius-full);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s ease;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-sm);
 }
 
 .quick-contact-card:hover .card-icon-wrapper {
-  background: linear-gradient(135deg, #597737 0%, #7da058 100%);
-  transform: scale(1.1) rotate(5deg);
+  background: var(--primary-gradient);
+  transform: scale(1.12) rotate(8deg);
+  box-shadow: var(--shadow-primary);
 }
 
 .card-icon {
-  font-size: 2.5rem;
-  color: #597737;
-  transition: all 0.3s ease;
+  font-size: 2.8rem;
+  color: var(--primary-color);
+  transition: all var(--transition-base);
 }
 
 .quick-contact-card:hover .card-icon {
-  color: #ffffff;
+  color: var(--white);
   transform: scale(1.1);
 }
 
 .card-title {
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: #2d3748;
-  margin: 0 0 16px 0;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  margin: 0 0 var(--spacing-4) 0;
+  transition: color var(--transition-fast);
+}
+
+.quick-contact-card:hover .card-title {
+  color: var(--primary-color);
 }
 
 .card-content {
   margin: 0;
-  line-height: 1.8;
+  line-height: var(--line-height-relaxed);
 }
 
 .contact-link {
-  color: #597737;
+  color: var(--primary-color);
   text-decoration: none;
-  font-weight: 600;
-  font-size: 1.05rem;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-base);
   border-bottom: 2px solid transparent;
-  transition: all 0.3s ease;
+  transition: all var(--transition-base);
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: var(--spacing-2);
 }
 
 .contact-link:hover {
-  border-bottom-color: #597737;
-  color: #4a6330;
+  border-bottom-color: var(--primary-color);
+  color: var(--primary-dark);
 }
 
 .contact-value {
   display: block;
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: #597737;
-  margin-bottom: 8px;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--primary-color);
+  margin-bottom: var(--spacing-2);
 }
 
 .contact-hint {
   display: block;
-  font-size: 0.9rem;
-  color: #9ca3af;
-  line-height: 1.6;
+  font-size: var(--font-size-sm);
+  color: var(--text-tertiary);
+  line-height: var(--line-height-relaxed);
 }
 
-/* 主要内容区域 */
+/* 主要内容区域 - 优化卡片样式 */
 .main-content {
-  margin-bottom: 48px;
+  margin-bottom: var(--spacing-12);
 }
 
 .form-card,
 .faq-card {
-  border-radius: 20px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-  background: #ffffff;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  background: var(--white);
   height: 100%;
+  border: 1px solid var(--border-light);
+  transition: all var(--transition-base);
+}
+
+.form-card:hover,
+.faq-card:hover {
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary-light);
 }
 
 .card-title-header {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #2d3748;
+  gap: var(--spacing-3);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
 }
 
 .title-icon {
-  font-size: 1.5rem;
-  color: #597737;
+  font-size: 1.6rem;
+  color: var(--primary-color);
 }
 
 :deep(.ant-card-head) {
-  border-bottom: 2px solid #f0f7e6;
-  padding: 0 32px;
-  min-height: 72px;
+  border-bottom: 2px solid var(--primary-100);
+  padding: 0 var(--spacing-8);
+  min-height: 76px;
+  background: linear-gradient(135deg, var(--primary-50) 0%, var(--white) 100%);
 }
 
 :deep(.ant-card-head-title) {
-  padding: 20px 0;
-  font-weight: 700;
+  padding: var(--spacing-5) 0;
+  font-weight: var(--font-weight-bold);
 }
 
 :deep(.ant-card-body) {
-  padding: 32px;
+  padding: var(--spacing-8);
 }
 
-/* 表单样式 */
+/* 表单样式 - 优化输入框和按钮 */
 .contact-form {
-  padding-top: 8px;
+  padding-top: var(--spacing-2);
 }
 
 :deep(.ant-form-item-label > label) {
-  font-weight: 600;
-  color: #4a5568;
-  font-size: 0.95rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
 }
 
 :deep(.ant-input),
 :deep(.ant-input-textarea),
 :deep(.ant-select-selector) {
-  border-radius: 12px;
-  transition: all 0.3s ease;
-  border: 2px solid #e8e8e8;
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-fast);
+  border: 2px solid var(--border-color);
+  padding: var(--spacing-3) var(--spacing-4);
 }
 
 :deep(.ant-input:hover),
 :deep(.ant-input-textarea:hover),
 :deep(.ant-select-selector:hover) {
-  border-color: #c5d8a8;
+  border-color: var(--primary-light);
 }
 
 :deep(.ant-input:focus),
@@ -526,34 +557,36 @@ const onFinishFailed = (errorInfo) => {
 :deep(.ant-input-textarea:focus),
 :deep(.ant-input-textarea-focused),
 :deep(.ant-select-focused .ant-select-selector) {
-  border-color: #597737;
-  box-shadow: 0 0 0 3px rgba(89, 119, 55, 0.1);
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(89, 119, 55, 0.12);
 }
 
 :deep(.ant-input-prefix) {
-  color: #9ca3af;
-  margin-right: 8px;
+  color: var(--text-tertiary);
+  margin-right: var(--spacing-2);
 }
 
 .submit-btn {
-  background: linear-gradient(135deg, #597737 0%, #7da058 100%);
+  background: var(--primary-gradient);
   border: none;
-  border-radius: 12px;
-  font-weight: 600;
-  font-size: 1.05rem;
+  border-radius: var(--radius-lg);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-base);
   letter-spacing: 0.5px;
-  margin-top: 8px;
-  transition: all 0.3s ease;
+  margin-top: var(--spacing-2);
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-primary);
+  height: 48px;
 }
 
 .submit-btn:hover,
 .submit-btn:focus {
-  background: linear-gradient(135deg, #4a6330 0%, #6b9048 100%);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(89, 119, 55, 0.3);
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-color) 100%);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
 }
 
-/* FAQ折叠面板 */
+/* FAQ折叠面板 - 优化交互效果 */
 .faq-collapse {
   background: transparent;
   border: none;
@@ -565,96 +598,103 @@ const onFinishFailed = (errorInfo) => {
 }
 
 :deep(.ant-collapse-item) {
-  border-radius: 12px;
-  margin-bottom: 12px;
-  background: #fafbfc;
-  border: 1px solid #e8e8e8;
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--spacing-3);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
   overflow: hidden;
-  transition: all 0.3s ease;
+  transition: all var(--transition-base);
 }
 
 :deep(.ant-collapse-item:hover) {
-  background: #f0f7e6;
-  border-color: #c5d8a8;
+  background: var(--primary-50);
+  border-color: var(--primary-light);
 }
 
 :deep(.ant-collapse-item-active) {
-  background: #ffffff;
-  border-color: #597737;
-  box-shadow: 0 4px 12px rgba(89, 119, 55, 0.1);
+  background: var(--white);
+  border-color: var(--primary-color);
+  box-shadow: var(--shadow-md);
 }
 
 :deep(.ant-collapse-header) {
-  font-weight: 600;
-  color: #2d3748;
-  padding: 16px 24px !important;
-  border-radius: 12px !important;
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  padding: var(--spacing-4) var(--spacing-6) !important;
+  border-radius: var(--radius-lg) !important;
+  font-size: var(--font-size-base);
 }
 
 :deep(.ant-collapse-content) {
-  border-top: 1px solid #e8e8e8;
+  border-top: 1px solid var(--border-light);
 }
 
 :deep(.ant-collapse-content-box) {
-  padding: 16px 24px !important;
+  padding: var(--spacing-4) var(--spacing-6) !important;
 }
 
 .faq-answer {
   margin: 0;
-  color: #6b7280;
-  line-height: 1.8;
-  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: var(--line-height-relaxed);
+  font-size: var(--font-size-sm);
 }
 
-/* 底部信息区域 */
+/* 底部信息区域 - 增强渐变背景 */
 .footer-section {
-  margin-top: 48px;
+  margin-top: var(--spacing-12);
 }
 
 .info-card {
-  border-radius: 20px;
-  background: linear-gradient(135deg, #f0f7e6 0%, #e8f0d8 100%);
-  border: none;
-  box-shadow: 0 4px 16px rgba(89, 119, 55, 0.08);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, var(--primary-50) 0%, var(--accent-50) 100%);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-md);
 }
 
 .info-item {
   display: flex;
   align-items: flex-start;
-  gap: 16px;
-  padding: 8px 0;
+  gap: var(--spacing-4);
+  padding: var(--spacing-2) 0;
+  transition: all var(--transition-fast);
+}
+
+.info-item:hover {
+  transform: translateX(4px);
 }
 
 .info-icon {
-  font-size: 2.5rem;
-  color: #597737;
+  font-size: 2.8rem;
+  color: var(--primary-color);
   flex-shrink: 0;
-  margin-top: 4px;
+  margin-top: var(--spacing-1);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
 }
 
 .info-content h4 {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #2d3748;
-  margin: 0 0 8px 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  margin: 0 0 var(--spacing-2) 0;
 }
 
 .info-content p {
-  margin: 4px 0;
-  color: #4a5568;
-  font-size: 0.95rem;
-  line-height: 1.6;
+  margin: var(--spacing-1) 0;
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
 }
 
 .info-content .hint {
-  color: #9ca3af;
-  font-size: 0.85rem;
+  color: var(--text-tertiary);
+  font-size: var(--font-size-xs);
 }
 
-/* 响应式设计 */
+/* 响应式设计 - 优化移动端体验 */
 @media (max-width: 1024px) {
   .contact-page {
-    padding: 40px 28px;
+    padding: var(--spacing-10) var(--spacing-7);
   }
   
   .page-title {
@@ -664,7 +704,7 @@ const onFinishFailed = (errorInfo) => {
 
 @media (max-width: 768px) {
   .contact-page {
-    padding: 30px 20px;
+    padding: var(--spacing-8) var(--spacing-5);
   }
 
   .page-title {
@@ -672,24 +712,24 @@ const onFinishFailed = (errorInfo) => {
   }
   
   .page-subtitle {
-    font-size: 1rem;
+    font-size: var(--font-size-base);
   }
   
   .quick-contact-card {
-    margin-bottom: 16px;
+    margin-bottom: var(--spacing-4);
   }
   
   :deep(.quick-contact-card .ant-card-body) {
-    padding: 24px;
+    padding: var(--spacing-6);
   }
   
   .card-icon-wrapper {
-    width: 64px;
-    height: 64px;
+    width: 72px;
+    height: 72px;
   }
   
   .card-icon {
-    font-size: 2rem;
+    font-size: 2.2rem;
   }
   
   .main-content {
@@ -700,7 +740,34 @@ const onFinishFailed = (errorInfo) => {
     flex-direction: column;
     align-items: center;
     text-align: center;
-    padding: 16px 0;
+    padding: var(--spacing-4) 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-page {
+    padding: var(--spacing-6) var(--spacing-4);
+  }
+  
+  .page-title {
+    font-size: 1.8rem;
+  }
+  
+  .page-subtitle {
+    font-size: var(--font-size-sm);
+  }
+  
+  :deep(.ant-card-body) {
+    padding: var(--spacing-5);
+  }
+  
+  .card-icon-wrapper {
+    width: 64px;
+    height: 64px;
+  }
+  
+  .card-icon {
+    font-size: 2rem;
   }
 }
 </style>

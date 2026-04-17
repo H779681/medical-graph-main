@@ -240,7 +240,7 @@ const highlightRelatedNodes = (targetNode) => {
   // 高亮目标节点
   nodes.selectAll('circle')
     .attr('fill', d => {
-      if (d.id === targetNode.id) return '#1890ff'
+      if (d.id === targetNode.id) return '#2A9D8F' // 优化：使用医疗主题色
       return getNodeColor(d.type)
     })
     .attr('stroke', d => {
@@ -252,7 +252,7 @@ const highlightRelatedNodes = (targetNode) => {
       return 2
     })
     .style('filter', d => {
-      if (d.id === targetNode.id) return 'drop-shadow(0 0 8px rgba(24, 144, 255, 0.6))'
+      if (d.id === targetNode.id) return 'drop-shadow(0 0 8px rgba(42, 157, 143, 0.6))' // 优化：使用医疗青色的阴影
       return 'drop-shadow(0 2px 4px rgba(0,0,0,0.2))'
     })
 
@@ -265,7 +265,7 @@ const highlightRelatedNodes = (targetNode) => {
   links
     .attr('stroke', d => {
       if (d.source.id === targetNode.id || d.target.id === targetNode.id) {
-        return '#1890ff'
+        return '#2A9D8F' // 优化：使用医疗主题色
       }
       return '#666'
     })
@@ -362,51 +362,208 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
+/* ==========================================================================
+   知识图谱可视化页面 - 专业美化样式
+   ========================================================================== */
+
 .graph-view {
-  padding: 24px;
-  background-color: #f0f7f0;  /* 添加浅绿色背景 */
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+  padding: var(--spacing-8) var(--spacing-6);
+  position: relative;
 }
 
+/* 背景装饰 */
+.graph-view::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -10%;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(42, 157, 143, 0.06) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* 主卡片样式 */
+:deep(.ant-card) {
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-base);
+  background: var(--white);
+  overflow: hidden;
+}
+
+:deep(.ant-card:hover) {
+  box-shadow: var(--shadow-lg);
+}
+
+:deep(.ant-card-head) {
+  border-bottom: 2px solid var(--primary-100);
+  padding: 0 var(--spacing-6);
+  min-height: 68px;
+  background: linear-gradient(135deg, var(--primary-50) 0%, var(--white) 100%);
+}
+
+:deep(.ant-card-head-title) {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  letter-spacing: -0.3px;
+}
+
+:deep(.ant-card-body) {
+  padding: var(--spacing-6);
+}
+
+/* 搜索容器 */
 .search-container {
   display: flex;
   align-items: center;
-  margin-bottom: 16px;
-  background: rgba(255, 255, 255, 0.9);  /* 添加半透明背景 */
-  padding: 16px;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  gap: var(--spacing-4);
+  margin-bottom: var(--spacing-5);
+  padding: var(--spacing-4);
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  flex-wrap: wrap;
 }
 
+/* 搜索框样式 */
+:deep(.ant-input-search) {
+  flex: 1;
+  min-width: 250px;
+}
+
+:deep(.ant-input-affix-wrapper) {
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--border-light);
+  transition: all var(--transition-fast);
+}
+
+:deep(.ant-input-affix-wrapper:focus),
+:deep(.ant-input-affix-wrapper-focused) {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.12);
+}
+
+:deep(.ant-input-search-button) {
+  background: var(--primary-gradient);
+  border: none;
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+}
+
+/* 数字输入框样式 */
+:deep(.ant-input-number) {
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--border-light);
+  transition: all var(--transition-fast);
+}
+
+:deep(.ant-input-number:focus),
+:deep(.ant-input-number-focused) {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.12);
+}
+
+/* 图谱容器 */
 .graph-container {
   width: 100%;
-  height: calc(100vh - 200px);
-  background-color: #c6e7c8;  /* 保持浅绿色背景 */
-  border-radius: 8px;
+  height: calc(100vh - 280px);
+  min-height: 500px;
+  background: linear-gradient(135deg, var(--primary-50) 0%, var(--accent-50) 100%); /* 优化：使用主题背景色渐变 */
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);  /* 添加阴影效果 */
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.04);
+  border: 2px solid var(--border-light);
+  position: relative;
 }
 
+.graph-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(42, 157, 143, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(129, 199, 132, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* D3节点样式 */
 :deep(circle) {
   cursor: pointer;
-  transition: all 0.3s;
+  transition: all var(--transition-base);
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.15));
 }
 
 :deep(circle:hover) {
-  stroke: #1890ff;
+  stroke: var(--primary-color);
   stroke-width: 3px;
-  filter: drop-shadow(0 0 8px rgba(24, 144, 255, 0.6));
+  filter: drop-shadow(0 0 12px rgba(42, 157, 143, 0.5));
+  transform: scale(1.1);
 }
 
-:deep(.ant-card) {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  border-radius: 8px;
+/* D3连线样式 */
+:deep(line) {
+  transition: all var(--transition-base);
 }
 
-:deep(.ant-input-search) {
-  background: white;
+/* D3文本样式 */
+:deep(text) {
+  font-family: var(--font-family-sans);
+  transition: all var(--transition-fast);
 }
 
-:deep(.ant-input-number) {
-  background: white;
+:deep(text.relation) {
+  fill: var(--text-primary);
+  font-weight: var(--font-weight-medium);
+  filter: drop-shadow(0 1px 2px rgba(255, 255, 255, 0.9));
 }
-</style> 
+
+/* 节点详情组件 */
+:deep(.node-detail) {
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-2xl);
+}
+
+/* 加载状态 */
+:deep(.ant-spin-nested-loading) {
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:deep(.ant-spin-dot-item) {
+  background: var(--primary-color);
+}
+
+/* ==========================================================================
+   响应式设计
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .graph-view {
+    padding: var(--spacing-5) var(--spacing-4);
+  }
+
+  .search-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  :deep(.ant-input-search),
+  :deep(.ant-input-number) {
+    width: 100%;
+  }
+
+  .graph-container {
+    height: calc(100vh - 320px);
+    min-height: 400px;
+  }
+}
+</style>

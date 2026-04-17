@@ -522,16 +522,22 @@ const onGraphLoaded = () => {
 </script>
 
 <style scoped>
+/**
+ * ================================================================================
+ * DrugInteractionView.vue - 药物相互作用预测页面优化（自然和谐版）
+ * ================================================================================
+ */
+
 /* 引入优雅的中文字体 */
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
 .drug-interaction-page {
   min-height: 100vh;
-  background: #FEF9E6;
-  color: #213547;
-  padding: 40px 20px;
-  font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--white) 100%);
+  color: var(--text-primary);
+  padding: var(--spacing-10) var(--spacing-5);
+  font-family: 'Inter', 'Noto Sans SC', var(--font-family-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -540,157 +546,218 @@ const onGraphLoaded = () => {
 .main-container {
   max-width: 1400px;
   margin: 0 auto;
+  animation: fadeInUp 0.6s ease-out;
 }
 
+/* 页面标题 - 应用渐变效果 */
 .page-header {
   text-align: center;
-  margin-bottom: 10px;
+  margin-bottom: var(--spacing-3);
 }
 
 .page-title {
-  font-size: 3.2rem;
-  font-weight: 700;
-  color: #597737;
-  letter-spacing: 3px;
-  line-height: 1.2;
-  margin: 0;
-  background: linear-gradient(135deg, #597737 0%, #8BAA6B 100%);
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-weight: var(--font-weight-extrabold);
+  background: var(--primary-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  text-shadow: 0 2px 4px rgba(89, 119, 55, 0.1);
+  letter-spacing: -0.5px;
+  line-height: var(--line-height-tight);
+  margin: 0;
+  animation: titleReveal 0.8s ease-out;
 }
 
+@keyframes titleReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 介绍文本区域 - 优化行高和间距 */
 .intro-section {
-  margin-bottom: 40px;
-  padding: 0 10px;
+  margin-bottom: var(--spacing-10);
+  padding: 0 var(--spacing-3);
+  animation: fadeIn 0.8s ease-out 0.2s both;
 }
 
 .intro-text {
-  font-size: 1.1rem;
-  line-height: 2;
-  color: #4a5568;
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-relaxed);
+  color: var(--text-secondary);
   text-align: center;
-  max-width: 980px;
+  max-width: 900px;
   margin: 0 auto;
-  font-weight: 400;
-  letter-spacing: 0.5px;
+  font-weight: var(--font-weight-normal);
+  letter-spacing: 0.3px;
 }
 
+/* 卡片样式 - 增强边框和阴影 */
 .section-card {
-  margin-top: 30px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
-  border-radius: 24px;
+  margin-top: var(--spacing-8);
+  box-shadow: var(--shadow-md);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-light);
+  transition: all var(--transition-base);
+  background: var(--white);
+}
+
+.section-card:hover {
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary-light);
 }
 
 /* 卡片标题样式优化 */
 :deep(.ant-card-head) {
-  border-bottom: 2px solid #e8e8e8;
-  padding: 0 24px;
-  min-height: 64px;
+  border-bottom: 2px solid var(--primary-100);
+  padding: 0 var(--spacing-6);
+  min-height: 68px;
+  background: linear-gradient(135deg, var(--primary-50) 0%, var(--white) 100%);
 }
 
 :deep(.ant-card-head-title) {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: #2d3748;
-  letter-spacing: 0.5px;
-  padding: 16px 0;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  letter-spacing: -0.3px;
+  padding: var(--spacing-4) 0;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+:deep(.ant-card-head-title .anticon) {
+  color: var(--primary-color);
+  font-size: 1.3rem;
 }
 
 :deep(.ant-tabs-tab) {
-  font-size: 1rem;
-  font-weight: 500;
-  color: #4a5568;
-  transition: all 0.3s ease;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
 }
 
 :deep(.ant-tabs-tab-active .ant-tabs-tab-btn) {
-  color: #597737;
-  font-weight: 600;
+  color: var(--primary-color);
+  font-weight: var(--font-weight-semibold);
+}
+
+:deep(.ant-tabs-ink-bar) {
+  background: var(--primary-gradient);
+  height: 3px;
 }
 
 .search-tip {
-  margin-top: 12px;
-  color: #718096;
-  line-height: 1.8;
-  font-size: 0.95rem;
-  font-weight: 400;
+  margin-top: var(--spacing-3);
+  color: var(--text-tertiary);
+  line-height: var(--line-height-relaxed);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-normal);
+  padding: var(--spacing-2);
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--primary-light);
 }
 
 .search-result {
-  border-left: 3px solid #8BAA6B;
-  padding-left: 12px;
-  margin-top: 14px;
-  background: linear-gradient(to right, #f8f9fa, #ffffff);
-  padding: 16px;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  border-left: 3px solid var(--primary-light);
+  padding-left: var(--spacing-3);
+  margin-top: var(--spacing-4);
+  background: linear-gradient(to right, var(--bg-secondary), var(--white));
+  padding: var(--spacing-4);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  transition: all var(--transition-fast);
+}
+
+.search-result:hover {
+  box-shadow: var(--shadow-sm);
+  border-left-color: var(--primary-color);
 }
 
 .search-result h6 {
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: #2d3748;
-  margin: 0 0 10px 0;
-  letter-spacing: 0.3px;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  margin: 0 0 var(--spacing-3) 0;
+  letter-spacing: -0.2px;
 }
 
 .search-result p {
-  font-size: 0.95rem;
-  color: #4a5568;
-  margin: 8px 0;
-  line-height: 1.7;
-  font-weight: 400;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  margin: var(--spacing-2) 0;
+  line-height: var(--line-height-relaxed);
+  font-weight: var(--font-weight-normal);
 }
 
 .search-result small {
-  font-size: 0.9rem;
-  color: #718096;
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
 }
 
+/* 分子3D视图 - 增强容器效果 */
 .molecule-3d {
-  min-height: 250px;
-  background: #ffffff;
-  padding: 18px;
-  border-radius: 18px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.04);
+  min-height: 280px;
+  background: var(--white);
+  padding: var(--spacing-5);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-light);
+  transition: all var(--transition-base);
 }
 
-/* 知识图谱样式优化 */
+.molecule-3d:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-light);
+}
+
+/* 知识图谱样式优化 - 增强边框和阴影 */
 .knowledge-graph-container {
-  height: 550px;
+  height: 580px;
   display: flex;
   flex-direction: column;
-  border: 2px solid #e8e8e8;
-  border-radius: 12px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  background: #fafafa;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  background: var(--bg-secondary);
+  box-shadow: var(--shadow-md);
   position: relative;
+  transition: all var(--transition-base);
+}
+
+.knowledge-graph-container:hover {
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary-light);
 }
 
 .graph-toolbar {
-  padding: 12px 16px;
-  background: #ffffff;
-  border-bottom: 1px solid #e8e8e8;
+  padding: var(--spacing-3) var(--spacing-4);
+  background: var(--white);
+  border-bottom: 1px solid var(--border-color);
   display: flex;
   align-items: center;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: var(--shadow-xs);
   z-index: 2;
 }
 
 :deep(.ant-tag) {
-  font-size: 0.85rem;
-  font-weight: 500;
-  padding: 4px 12px;
-  border-radius: 6px;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  padding: var(--spacing-1) var(--spacing-3);
+  border-radius: var(--radius-sm);
 }
 
 .knowledge-graph-wrapper {
   flex: 1;
   position: relative;
-  background: #ffffff;
+  background: var(--white);
   overflow: hidden;
 }
 
@@ -698,14 +765,14 @@ const onGraphLoaded = () => {
   width: 100%;
   height: 100%;
   border: none;
-  background: #ffffff;
-  transition: opacity 0.3s ease;
+  background: var(--white);
+  transition: opacity var(--transition-base);
 }
 
 .graph-footer {
-  padding: 12px 16px;
-  background: rgba(89, 119, 55, 0.95);
-  color: white;
+  padding: var(--spacing-3) var(--spacing-4);
+  background: var(--primary-gradient);
+  color: var(--white);
   text-align: center;
   border-top: 1px solid rgba(255, 255, 255, 0.2);
   z-index: 2;
@@ -713,42 +780,57 @@ const onGraphLoaded = () => {
 }
 
 .footer-text {
-  font-size: 1rem;
-  font-weight: 600;
-  margin-bottom: 4px;
-  letter-spacing: 0.5px;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--spacing-1);
+  letter-spacing: 0.3px;
 }
 
 .footer-desc {
-  font-size: 0.85rem;
+  font-size: var(--font-size-xs);
   opacity: 0.95;
-  font-weight: 400;
+  font-weight: var(--font-weight-normal);
 }
 
+/* 特征融合和可视化容器 - 增强卡片效果 */
 .feature-fusion {
-  min-height: 300px;
-  background: #ffffff;
-  padding: 18px;
-  border-radius: 18px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.04);
+  min-height: 320px;
+  background: var(--white);
+  padding: var(--spacing-5);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-light);
+  transition: all var(--transition-base);
+}
+
+.feature-fusion:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-light);
 }
 
 .visualization-container {
-  min-height: 280px;
-  background: #ffffff;
-  padding: 18px;
-  border-radius: 18px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.04);
+  min-height: 300px;
+  background: var(--white);
+  padding: var(--spacing-5);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-light);
+  transition: all var(--transition-base);
+}
+
+.visualization-container:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-light);
 }
 
 .risk-matrix {
-  min-height: 360px;
+  min-height: 380px;
 }
 
 .performance-container {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--spacing-5);
 }
 
 .performance-container .visualization-container {
@@ -756,34 +838,48 @@ const onGraphLoaded = () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 380px;
-  background: #ffffff;
-  padding: 18px;
-  border-radius: 18px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.04);
+  min-height: 400px;
+  background: var(--white);
+  padding: var(--spacing-5);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-light);
 }
 
 .slider-container {
-  padding: 18px;
-  background: var(--surface);
-  border: 1px solid rgba(89, 119, 55, 0.12);
-  border-radius: 18px;
-  margin-bottom: 16px;
+  padding: var(--spacing-5);
+  background: var(--bg-secondary);
+  border: 1px solid rgba(89, 119, 55, 0.15);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--spacing-4);
+  transition: all var(--transition-fast);
+}
+
+.slider-container:hover {
+  border-color: var(--primary-light);
+  background: var(--primary-50);
 }
 
 .form-label {
   display: block;
-  margin-bottom: 8px;
-  font-weight: 500;
-  font-size: 0.95rem;
-  color: #4a5568;
-  letter-spacing: 0.3px;
+  margin-bottom: var(--spacing-2);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  letter-spacing: 0.2px;
 }
 
 .img-fluid {
   max-width: 100%;
   height: auto;
-  border-radius: 18px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-base);
+}
+
+.img-fluid:hover {
+  box-shadow: var(--shadow-md);
+  transform: scale(1.01);
 }
 
 .text-center {
@@ -791,24 +887,24 @@ const onGraphLoaded = () => {
 }
 
 .mt-2 {
-  margin-top: 0.5rem;
+  margin-top: var(--spacing-2);
 }
 
 .mt-3 {
-  margin-top: 1rem;
+  margin-top: var(--spacing-3);
 }
 
 .mt-4 {
-  margin-top: 1.5rem;
+  margin-top: var(--spacing-4);
 }
 
 .mb-4 {
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--spacing-4);
 }
 
 .py-3 {
-  padding-top: 1rem;
-  padding-bottom: 1rem;
+  padding-top: var(--spacing-3);
+  padding-bottom: var(--spacing-3);
 }
 
 .d-flex {
@@ -819,46 +915,54 @@ const onGraphLoaded = () => {
   justify-content: space-between;
 }
 
-/* 表格字体优化 */
+/* 表格字体优化 - 统一样式 */
 :deep(.ant-table) {
-  font-size: 0.95rem;
+  font-size: var(--font-size-sm);
   font-family: inherit;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
 }
 
 :deep(.ant-table-thead > tr > th) {
-  font-weight: 600;
-  color: #2d3748;
-  font-size: 0.95rem;
-  letter-spacing: 0.3px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+  letter-spacing: 0.2px;
+  background: var(--primary-50);
+  border-bottom: 2px solid var(--primary-100);
 }
 
 :deep(.ant-table-tbody > tr > td) {
-  color: #4a5568;
-  font-size: 0.95rem;
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+:deep(.ant-table-tbody > tr:hover > td) {
+  background: var(--primary-50);
 }
 
 /* Alert 组件字体优化 */
 :deep(.ant-alert-message) {
-  font-size: 0.95rem;
-  font-weight: 500;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
 }
 
 /* Tag 组件字体优化 */
 :deep(.ant-tag) {
-  font-size: 0.85rem;
-  font-weight: 500;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
 }
 
-/* 中间结果监控标题优化 */
+/* 中间结果监控标题优化 - 添加下划线装饰 */
 .visualization-container h6 {
-  font-size: 1.35rem;
-  font-weight: 600;
-  color: #2d3748;
-  margin-bottom: 16px;
-  letter-spacing: 0.5px;
-  line-height: 1.4;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-4);
+  letter-spacing: -0.2px;
+  line-height: var(--line-height-tight);
   position: relative;
-  padding-bottom: 12px;
+  padding-bottom: var(--spacing-3);
 }
 
 .visualization-container h6::after {
@@ -869,68 +973,101 @@ const onGraphLoaded = () => {
   transform: translateX(-50%);
   width: 60px;
   height: 3px;
-  background: linear-gradient(90deg, #597737, #8BAA6B);
-  border-radius: 2px;
+  background: var(--primary-gradient);
+  border-radius: var(--radius-full);
 }
 
 /* 特征融合动画卡片标题 */
 .card-title {
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: #2d3748;
-  margin-bottom: 8px;
-  letter-spacing: 0.3px;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-2);
+  letter-spacing: -0.2px;
 }
 
 .card-text {
-  font-size: 0.9rem;
-  color: #718096;
+  font-size: var(--font-size-sm);
+  color: var(--text-tertiary);
   margin: 0;
-  line-height: 1.6;
-  font-weight: 400;
+  line-height: var(--line-height-relaxed);
+  font-weight: var(--font-weight-normal);
 }
 
 .highlight {
   background: rgba(138, 177, 113, 0.2);
-  border-radius: 2px;
-  padding: 1px 3px;
-  font-weight: 500;
-  color: #2d3748;
-  transition: all 0.2s ease;
+  border-radius: var(--radius-xs);
+  padding: 1px 4px;
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+  transition: all var(--transition-fast);
 }
 
 .highlight:hover {
-  background: rgba(138, 177, 113, 0.3);
+  background: rgba(138, 177, 113, 0.35);
 }
 
-/* 响应式设计 */
+/* 响应式设计 - 优化移动端体验 */
+@media (max-width: 1024px) {
+  .drug-interaction-page {
+    padding: var(--spacing-8) var(--spacing-6);
+  }
+}
+
 @media (max-width: 768px) {
+  .drug-interaction-page {
+    padding: var(--spacing-6) var(--spacing-4);
+  }
+  
   .page-title {
     font-size: 2.2rem;
-    letter-spacing: 2px;
+    letter-spacing: -0.3px;
   }
   
   .intro-text {
-    font-size: 1rem;
-    line-height: 1.8;
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
   }
   
   .section-card {
-    padding: 16px;
+    border-radius: var(--radius-lg);
+  }
+  
+  :deep(.ant-card-head) {
+    padding: 0 var(--spacing-4);
+    min-height: 60px;
   }
   
   :deep(.ant-card-head-title) {
-    font-size: 1.1rem;
+    font-size: var(--font-size-lg);
   }
   
   .visualization-container h6 {
-    font-size: 0.95rem;
-    letter-spacing: 0.3px;
+    font-size: var(--font-size-lg);
+    letter-spacing: -0.2px;
   }
   
   .visualization-container h6::after {
     width: 40px;
     height: 2px;
+  }
+}
+
+@media (max-width: 480px) {
+  .drug-interaction-page {
+    padding: var(--spacing-4) var(--spacing-3);
+  }
+  
+  .page-title {
+    font-size: 1.8rem;
+  }
+  
+  .intro-text {
+    font-size: var(--font-size-xs);
+  }
+  
+  .knowledge-graph-container {
+    height: 450px;
   }
 }
 </style>

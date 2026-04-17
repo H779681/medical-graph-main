@@ -380,106 +380,188 @@ export default {
 </script>
 
 <style scoped>
-/* 页面样式 */
+/**
+ * ================================================================================
+ * DrugQueryView.vue - 药物查询页面优化（自然和谐版）
+ * ================================================================================
+ */
+
 .drug-query-page {
   min-height: 100vh;
-  background: #f5f5f5;
-  padding: 24px;
+  background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--white) 100%);
+  padding: var(--spacing-6);
 }
 
+/* 页面标题 - 应用渐变效果 */
 .page-header {
   text-align: center;
-  margin-bottom: 32px;
+  margin-bottom: var(--spacing-8);
+  animation: fadeInUp 0.6s ease-out;
 }
 
 .page-title {
-  font-size: 2rem;
-  font-weight: 600;
-  color: #1890ff;
-  margin-bottom: 8px;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: var(--font-weight-extrabold);
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: var(--spacing-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
 }
 
 .title-icon {
-  margin-right: 8px;
+  font-size: 2.2rem;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
 }
 
 .page-subtitle {
-  font-size: 14px;
-  color: rgba(0, 0, 0, 0.45);
+  font-size: var(--font-size-sm);
+  color: var(--text-tertiary);
+  line-height: var(--line-height-relaxed);
 }
 
-/* 搜索区域 */
+/* 搜索区域 - 增强卡片效果 */
 .search-section {
-  background: #fff;
-  border-radius: 8px;
-  padding: 24px;
-  margin-bottom: 24px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
-  max-width: 1200px; /* 与表格容器保持一致 */
-  margin-left: auto; /* 居中显示 */
-  margin-right: auto; /* 居中显示 */
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-6);
+  margin-bottom: var(--spacing-6);
+  box-shadow: var(--shadow-md);
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  border: 1px solid var(--border-light);
+  transition: all var(--transition-base);
+  animation: fadeInUp 0.6s ease-out 0.2s both;
+}
+
+.search-section:hover {
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary-light);
 }
 
 .search-bar {
   display: flex;
-  gap: 16px;
-  margin-bottom: 16px;
+  gap: var(--spacing-4);
+  margin-bottom: var(--spacing-4);
 }
 
 .search-input {
   flex: 1;
+  border-radius: var(--radius-lg) !important;
+  transition: all var(--transition-fast);
+}
+
+.search-input :deep(.ant-input) {
+  border-radius: var(--radius-lg) !important;
+  padding: var(--spacing-3) var(--spacing-4);
+  font-size: var(--font-size-base);
+}
+
+.search-input :deep(.ant-input:focus),
+.search-input :deep(.ant-input-focused) {
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 3px rgba(89, 119, 55, 0.12) !important;
+}
+
+.search-bar :deep(.ant-btn-primary) {
+  background: var(--primary-gradient);
+  border: none;
+  border-radius: var(--radius-lg);
+  padding: 0 var(--spacing-6);
+  height: 48px;
+  font-weight: var(--font-weight-semibold);
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-primary);
+}
+
+.search-bar :deep(.ant-btn-primary:hover) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
 }
 
 .stats-bar {
   display: flex;
-  gap: 12px;
-  padding-top: 16px;
-  border-top: 1px solid #f0f0f0;
+  gap: var(--spacing-3);
+  padding-top: var(--spacing-4);
+  border-top: 2px solid var(--border-light);
   flex-wrap: wrap;
 }
 
 .stat-item {
-  padding: 8px 20px;
-  background: #f5f5f5;
-  border-radius: 20px;
-  font-size: 14px;
-  color: rgba(0, 0, 0, 0.65);
+  padding: var(--spacing-2) var(--spacing-5);
+  background: var(--bg-secondary);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 6px;
-  transition: all 0.3s ease;
+  gap: var(--spacing-1);
+  transition: all var(--transition-base);
   user-select: none;
   border: 2px solid transparent;
+  font-weight: var(--font-weight-medium);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-item::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.stat-item:hover::before {
+  width: 300px;
+  height: 300px;
 }
 
 .stat-item:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
 }
 
-/* 全部 - 蓝色 */
+/* 全部 - 橄榄绿主题 */
 .stat-total {
-  background: rgba(24, 144, 255, 0.1);
-  color: #1890ff;
-  border-color: rgba(24, 144, 255, 0.2);
+  background: rgba(89, 119, 55, 0.1);
+  color: var(--primary-color);
+  border-color: rgba(89, 119, 55, 0.2);
 }
 
 .stat-total:hover {
-  background: rgba(24, 144, 255, 0.15);
+  background: rgba(89, 119, 55, 0.15);
 }
 
 .stat-total.active {
-  background: #1890ff;
-  color: #fff;
-  border-color: #1890ff;
-  box-shadow: 0 2px 8px rgba(24, 144, 255, 0.3);
+  background: var(--primary-gradient);
+  color: var(--white);
+  border-color: var(--primary-color);
+  box-shadow: var(--shadow-primary);
+  font-weight: var(--font-weight-semibold);
 }
 
-/* 认证 - 绿色 */
+/* 认证 - 成功绿 */
 .stat-approved {
   background: rgba(82, 196, 26, 0.1);
-  color: #52c41a;
+  color: var(--success);
   border-color: rgba(82, 196, 26, 0.2);
 }
 
@@ -488,34 +570,36 @@ export default {
 }
 
 .stat-approved.active {
-  background: #52c41a;
-  color: #fff;
-  border-color: #52c41a;
-  box-shadow: 0 2px 8px rgba(82, 196, 26, 0.3);
+  background: linear-gradient(135deg, #52c41a 0%, #73d13d 100%);
+  color: var(--white);
+  border-color: var(--success);
+  box-shadow: 0 4px 12px rgba(82, 196, 26, 0.3);
+  font-weight: var(--font-weight-semibold);
 }
 
-/* 实验 - 橙色 */
+/* 实验 - 信息蓝 */
 .stat-investigational {
-  background: rgba(250, 173, 20, 0.1);
-  color: #faad14;
-  border-color: rgba(250, 173, 20, 0.2);
+  background: rgba(24, 144, 255, 0.1);
+  color: var(--info);
+  border-color: rgba(24, 144, 255, 0.2);
 }
 
 .stat-investigational:hover {
-  background: rgba(250, 173, 20, 0.15);
+  background: rgba(24, 144, 255, 0.15);
 }
 
 .stat-investigational.active {
-  background: #faad14;
-  color: #fff;
-  border-color: #faad14;
-  box-shadow: 0 2px 8px rgba(250, 173, 20, 0.3);
+  background: linear-gradient(135deg, #1890ff 0%, #40a9ff 100%);
+  color: var(--white);
+  border-color: var(--info);
+  box-shadow: 0 4px 12px rgba(24, 144, 255, 0.3);
+  font-weight: var(--font-weight-semibold);
 }
 
-/* 撤回 - 红色 */
+/* 撤回 - 警告红 */
 .stat-withdrawn {
   background: rgba(255, 77, 79, 0.1);
-  color: #ff4d4f;
+  color: var(--error);
   border-color: rgba(255, 77, 79, 0.2);
 }
 
@@ -524,65 +608,97 @@ export default {
 }
 
 .stat-withdrawn.active {
-  background: #ff4d4f;
-  color: #fff;
-  border-color: #ff4d4f;
-  box-shadow: 0 2px 8px rgba(255, 77, 79, 0.3);
+  background: linear-gradient(135deg, #ff4d4f 0%, #ff7875 100%);
+  color: var(--white);
+  border-color: var(--error);
+  box-shadow: 0 4px 12px rgba(255, 77, 79, 0.3);
+  font-weight: var(--font-weight-semibold);
 }
 
-/* 加载和错误状态 */
+/* 加载和错误状态 - 优化视觉效果 */
 .loading-state,
 .error-state {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 80px 20px;
-  background: #fff;
-  border-radius: 8px;
-  margin-bottom: 24px;
+  padding: var(--spacing-12) var(--spacing-5);
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  margin-bottom: var(--spacing-6);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-light);
 }
 
 .error-icon {
-  font-size: 48px;
-  margin-bottom: 16px;
+  font-size: 3.5rem;
+  margin-bottom: var(--spacing-4);
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-10deg); }
+  75% { transform: rotate(10deg); }
 }
 
 .error-title {
-  font-size: 18px;
-  color: rgba(0, 0, 0, 0.85);
-  margin-bottom: 8px;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-2);
 }
 
 .error-message {
-  font-size: 14px;
-  color: rgba(0, 0, 0, 0.45);
-  margin-bottom: 16px;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-4);
+  line-height: var(--line-height-relaxed);
 }
 
 .retry-button {
-  margin-top: 8px;
+  margin-top: var(--spacing-2);
+  background: var(--primary-gradient);
+  border: none;
+  border-radius: var(--radius-lg);
+  padding: 0 var(--spacing-6);
+  height: 44px;
+  font-weight: var(--font-weight-semibold);
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-primary);
 }
 
-/* 表格容器 */
+.retry-button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* 表格容器 - 增强卡片效果 */
 .tables-container {
-  background: #fff;
-  border-radius: 8px;
-  padding: 24px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-6);
+  box-shadow: var(--shadow-md);
   overflow: visible;
-  max-width: 1200px; /* 限制最大宽度 */
-  margin: 0 auto; /* 居中显示 */
+  max-width: 1200px;
+  margin: 0 auto;
+  border: 1px solid var(--border-light);
+  transition: all var(--transition-base);
+  animation: fadeInUp 0.6s ease-out 0.4s both;
 }
 
-/* 响应式设计 */
+.tables-container:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+/* 响应式设计 - 优化移动端体验 */
 @media (max-width: 1200px) {
   .drug-query-page {
-    padding: 16px;
+    padding: var(--spacing-4);
   }
   
   .page-title {
-    font-size: 1.5rem;
+    font-size: 1.8rem;
   }
   
   .search-bar {
@@ -590,25 +706,55 @@ export default {
   }
   
   .stats-bar {
-    flex-wrap: wrap;
+    justify-content: center;
   }
 }
 
 @media (max-width: 768px) {
   .drug-query-page {
-    padding: 12px;
+    padding: var(--spacing-3);
   }
   
   .page-title {
-    font-size: 1.25rem;
+    font-size: 1.5rem;
   }
   
   .search-section {
-    padding: 16px;
+    padding: var(--spacing-4);
   }
   
   .tables-container {
-    padding: 16px;
+    padding: var(--spacing-4);
+  }
+  
+  .stat-item {
+    padding: var(--spacing-2) var(--spacing-3);
+    font-size: var(--font-size-xs);
+  }
+}
+
+@media (max-width: 480px) {
+  .drug-query-page {
+    padding: var(--spacing-2);
+  }
+  
+  .page-title {
+    font-size: 1.3rem;
+  }
+  
+  .search-section,
+  .tables-container {
+    padding: var(--spacing-3);
+    border-radius: var(--radius-lg);
+  }
+  
+  .stats-bar {
+    gap: var(--spacing-2);
+  }
+  
+  .stat-item {
+    padding: var(--spacing-1) var(--spacing-2);
+    font-size: 11px;
   }
 }
 </style>

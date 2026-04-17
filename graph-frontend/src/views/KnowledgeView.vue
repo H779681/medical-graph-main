@@ -430,16 +430,298 @@ onMounted(() => {
 </script>
 
 <style scoped>
+/* ==========================================================================
+   知识图谱更新页面 - 专业美化样式
+   ========================================================================== */
+
 .knowledge-view {
-  padding: 24px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+  padding: var(--spacing-8) var(--spacing-6);
+  position: relative;
+}
+
+/* 背景装饰 */
+.knowledge-view::before {
+  content: '';
+  position: absolute;
+  top: -30%;
+  right: -10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(42, 157, 143, 0.06) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* 主卡片样式 */
+:deep(.ant-card) {
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-base);
+  background: var(--white);
+  overflow: hidden;
+}
+
+:deep(.ant-card:hover) {
+  box-shadow: var(--shadow-lg);
+}
+
+:deep(.ant-card-head) {
+  border-bottom: 2px solid var(--primary-100);
+  padding: 0 var(--spacing-6);
+  min-height: 68px;
+  background: linear-gradient(135deg, var(--primary-50) 0%, var(--white) 100%);
+}
+
+:deep(.ant-card-head-title) {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  letter-spacing: -0.3px;
+}
+
+:deep(.ant-card-body) {
+  padding: var(--spacing-6);
+}
+
+/* Tabs样式优化 */
+:deep(.ant-tabs-nav) {
+  margin-bottom: var(--spacing-6);
+}
+
+:deep(.ant-tabs-tab) {
+  padding: var(--spacing-3) var(--spacing-5);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+:deep(.ant-tabs-tab:hover) {
+  color: var(--primary-color);
+  background: var(--primary-50);
+}
+
+:deep(.ant-tabs-tab-active .ant-tabs-tab-btn) {
+  color: var(--primary-color);
+  font-weight: var(--font-weight-semibold);
+}
+
+:deep(.ant-tabs-ink-bar) {
+  background: var(--primary-gradient);
+  height: 3px;
+}
+
+/* 搜索框样式 */
+:deep(.ant-input-search) {
+  margin-bottom: var(--spacing-5);
+}
+
+:deep(.ant-input-affix-wrapper) {
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--border-light);
+  transition: all var(--transition-fast);
+}
+
+:deep(.ant-input-affix-wrapper:focus),
+:deep(.ant-input-affix-wrapper-focused) {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.12);
+}
+
+:deep(.ant-input-search-button) {
+  background: var(--primary-gradient);
+  border: none;
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+}
+
+/* 列表项卡片 */
+:deep(.ant-list-item) {
+  padding: var(--spacing-2) 0;
 }
 
 :deep(.ant-card-hoverable) {
   cursor: pointer;
-  transition: all 0.3s;
+  transition: all var(--transition-base);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
 }
 
 :deep(.ant-card-hoverable:hover) {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  border-color: var(--primary-light);
 }
-</style> 
+
+:deep(.ant-card-hoverable .ant-card-head) {
+  min-height: 56px;
+  padding: 0 var(--spacing-4);
+  background: var(--white);
+  border-bottom: 1px solid var(--border-split);
+}
+
+:deep(.ant-card-hoverable .ant-card-head-title) {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+/* 标签样式 */
+:deep(.ant-tag) {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  padding: var(--spacing-1) var(--spacing-3);
+  border-radius: var(--radius-full);
+  transition: all var(--transition-fast);
+}
+
+:deep(.ant-tag):hover {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-sm);
+}
+
+/* 分页样式 */
+:deep(.ant-pagination) {
+  margin-top: var(--spacing-5);
+  text-align: center;
+}
+
+:deep(.ant-pagination-item) {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  transition: all var(--transition-fast);
+}
+
+:deep(.ant-pagination-item:hover) {
+  border-color: var(--primary-color);
+}
+
+:deep(.ant-pagination-item-active) {
+  background: var(--primary-gradient);
+  border-color: transparent;
+}
+
+:deep(.ant-pagination-item-active a) {
+  color: var(--white);
+}
+
+/* 模态框样式 */
+:deep(.ant-modal-content) {
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-2xl);
+}
+
+:deep(.ant-modal-header) {
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  background: linear-gradient(135deg, var(--primary-50) 0%, var(--white) 100%);
+  border-bottom: 2px solid var(--primary-100);
+}
+
+:deep(.ant-modal-title) {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+}
+
+:deep(.ant-modal-body) {
+  padding: var(--spacing-6);
+}
+
+:deep(.ant-modal-footer) {
+  border-top: 1px solid var(--border-split);
+  padding: var(--spacing-4) var(--spacing-6);
+}
+
+/* 表单样式 */
+:deep(.ant-form-item-label > label) {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--primary-color);
+}
+
+:deep(.ant-input),
+:deep(.ant-select-selector) {
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-light);
+  transition: all var(--transition-fast);
+}
+
+:deep(.ant-input:focus),
+:deep(.ant-input-focused),
+:deep(.ant-select-focused .ant-select-selector) {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.12);
+}
+
+:deep(.ant-select) {
+  width: 100%;
+}
+
+/* 按钮样式 */
+:deep(.ant-btn-primary) {
+  background: var(--primary-gradient);
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: var(--font-weight-semibold);
+  box-shadow: var(--shadow-primary);
+  transition: all var(--transition-base);
+}
+
+:deep(.ant-btn-primary:hover) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(42, 157, 143, 0.3);
+}
+
+:deep(.ant-btn-link) {
+  color: var(--error);
+  font-weight: var(--font-weight-medium);
+}
+
+:deep(.ant-btn-link:hover) {
+  color: var(--error-dark);
+}
+
+/* 属性行样式 */
+:deep(.ant-row) {
+  margin-bottom: var(--spacing-2);
+  padding: var(--spacing-2);
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+}
+
+:deep(.ant-row:hover) {
+  background: var(--primary-50);
+}
+
+/* 加载状态 */
+:deep(.ant-spin-nested-loading) {
+  min-height: 200px;
+}
+
+:deep(.ant-spin-dot-item) {
+  background: var(--primary-color);
+}
+
+/* ==========================================================================
+   响应式设计
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .knowledge-view {
+    padding: var(--spacing-5) var(--spacing-4);
+  }
+
+  :deep(.ant-card-body) {
+    padding: var(--spacing-4);
+  }
+
+  :deep(.ant-modal) {
+    max-width: 95vw;
+  }
+}
+</style>

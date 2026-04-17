@@ -1,0 +1,439 @@
+/* 分类标签页 */
+.category-tabs {
+  background: #fff;
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* 标签页导航居中 */
+.category-tabs :deep(.ant-tabs-nav) {
+  display: flex;
+  justify-content: center;
+}
+
+/* 标签页容器居中 */
+.category-tabs :deep(.ant-tabs-nav-list) {
+  margin: 0 auto;
+}
+
+/* 标签项样式优化 */
+.category-tabs :deep(.ant-tabs-tab) {
+  padding: 8px 16px;
+  margin: 0 4px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.category-tabs :deep(.ant-tabs-tab:hover) {
+  background: #f5f5f5;
+}
+
+.category-tabs :deep(.ant-tabs-tab-active) {
+  background: #e6f7ff;
+  border-color: #1890ff;
+}
+
+/* 整体页面样式 */
+.drug-query-page {
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding: 24px;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* 页面标题区域 */
+.page-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.page-title {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #1890ff;
+  margin-bottom: 16px;
+}
+
+/* 介绍文本区域 */
+.intro-section {
+  margin-bottom: 24px;
+  padding: 0 16px;
+}
+
+.intro-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(0, 0, 0, 0.85);
+  text-align: justify;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* 搜索区域卡片 */
+.search-section {
+  background: #fff;
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.search-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1;
+  max-width: 600px;
+}
+
+.stats {
+  font-size: 14px;
+  color: #1890ff;
+  font-weight: 500;
+}
+
+.stats-bar {
+  display: flex;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid #f0f0f0;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  padding: 8px 20px;
+  background: #f5f5f5;
+  border-radius: 20px;
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.65);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.3s ease;
+  user-select: none;
+  border: 2px solid transparent;
+}
+
+.stat-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* 全部 - 蓝色 */
+.stat-total {
+  background: rgba(24, 144, 255, 0.1);
+  color: #1890ff;
+  border-color: rgba(24, 144, 255, 0.2);
+}
+
+.stat-total:hover {
+  background: rgba(24, 144, 255, 0.15);
+}
+
+.stat-total.active {
+  background: #1890ff;
+  color: #fff;
+  border-color: #1890ff;
+  box-shadow: 0 2px 8px rgba(24, 144, 255, 0.3);
+}
+
+/* 认证 - 绿色 */
+.stat-approved {
+  background: rgba(82, 196, 26, 0.1);
+  color: #52c41a;
+  border-color: rgba(82, 196, 26, 0.2);
+}
+
+.stat-approved:hover {
+  background: rgba(82, 196, 26, 0.15);
+}
+
+.stat-approved.active {
+  background: #52c41a;
+  color: #fff;
+  border-color: #52c41a;
+  box-shadow: 0 2px 8px rgba(82, 196, 26, 0.3);
+}
+
+/* 实验 - 橙色 */
+.stat-investigational {
+  background: rgba(250, 173, 20, 0.1);
+  color: #faad14;
+  border-color: rgba(250, 173, 20, 0.2);
+}
+
+.stat-investigational:hover {
+  background: rgba(250, 173, 20, 0.15);
+}
+
+.stat-investigational.active {
+  background: #faad14;
+  color: #fff;
+  border-color: #faad14;
+  box-shadow: 0 2px 8px rgba(250, 173, 20, 0.3);
+}
+
+/* 撤回 - 红色 */
+.stat-withdrawn {
+  background: rgba(255, 77, 79, 0.1);
+  color: #ff4d4f;
+  border-color: rgba(255, 77, 79, 0.2);
+}
+
+.stat-withdrawn:hover {
+  background: rgba(255, 77, 79, 0.15);
+}
+
+.stat-withdrawn.active {
+  background: #ff4d4f;
+  color: #fff;
+  border-color: #ff4d4f;
+  box-shadow: 0 2px 8px rgba(255, 77, 79, 0.3);
+}
+
+.search-tip {
+  text-align: center;
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.45);
+  font-style: italic;
+}
+
+/* 表格区域 - 并列显示 */
+.tables-container {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.table-card {
+  flex: 1;
+  min-width: 280px;
+  max-width: calc(33.33% - 16px);
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* 表格头部包装器 - 标题居中 */
+.table-header-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.record-count {
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.85);
+  margin: 0;
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+/* 表格容器 - 完整展示模式 */
+.table-container {
+  overflow: visible; /* 完全展示，无滚动 */
+  border: 1px solid #e8e8e8;
+  border-radius: 6px;
+  background: white;
+  width: 100%;
+}
+
+.table-container::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.table-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+  background: #d9d9d9;
+  border-radius: 3px;
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
+  background: #bfbfbf;
+}
+
+.table-content {
+  position: relative;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.data-table thead {
+  background: #fafafa;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.data-table th {
+  padding: 12px 8px;
+  text-align: center;
+  color: rgba(0, 0, 0, 0.85);
+  font-weight: 500;
+  font-size: 14px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.data-table td {
+  padding: 12px 8px;
+  text-align: center;
+  color: rgba(0, 0, 0, 0.65);
+  font-size: 14px;
+  border-bottom: 1px solid #f0f0f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.data-table tbody tr:nth-child(even) {
+  background: #fafafa;
+}
+
+.data-table tbody tr:hover {
+  background: #f5f5f5;
+  transition: background 0.3s ease;
+}
+
+.data-table tbody tr.clickable-row {
+  cursor: pointer;
+}
+
+/* 列宽设置 - 更紧凑的布局 */
+.data-table th:nth-child(1),
+.data-table td:nth-child(1) {
+  width: 40%;
+}
+
+.data-table th:nth-child(2),
+.data-table td:nth-child(2) {
+  width: 60%;
+}
+
+/* 加载和错误状态 */
+.loading,
+.error {
+  text-align: center;
+  padding: 32px;
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.error {
+  color: #f5222d;
+}
+
+.error button {
+  margin-left: 16px;
+}
+
+/* 响应式设计 */
+@media (max-width: 1024px) {
+  .drug-query-page {
+    padding: 16px;
+  }
+
+  .tables-container {
+    flex-direction: column;
+  }
+
+  .table-card {
+    max-width: 100%;
+    margin-bottom: 16px;
+  }
+
+  /* 平板端保持完整展示 */
+  .table-container {
+    overflow: visible;
+    height: auto;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 10px 8px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .drug-query-page {
+    padding: 12px;
+  }
+
+  .page-title {
+    font-size: 1.5rem;
+  }
+
+  .intro-text {
+    font-size: 13px;
+  }
+
+  .search-container {
+    flex-direction: column;
+  }
+
+  .search-input {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .stats {
+    margin-left: 0;
+  }
+
+  .table-header-wrapper {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .section-title {
+    font-size: 14px;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 8px 6px;
+    font-size: 13px;
+  }
+
+  /* 手机端保持完整展示 */
+  .table-container {
+    overflow: visible;
+    height: auto;
+  }
+}

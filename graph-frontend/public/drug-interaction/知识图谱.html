@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+
+<head>
+    <meta charset="utf-8" />
+    <title>药物关联知识图谱</title>
+    <link rel="stylesheet" href="./css/kg.css">
+    <link rel="stylesheet" href="./css/materialize.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8eef5 100%);
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+        }
+
+        #container {
+            width: 100%;
+            height: 100%;
+        }
+
+        .btn_container {
+            display: none;
+        }
+
+        #toast-container {
+            top: 80%;
+            right: 45%;
+        }
+        
+        /* 优化节点样式 */
+        .node circle {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .node circle:hover {
+            filter: brightness(1.2);
+        }
+        
+        text {
+            font: 12px 'Microsoft YaHei', Arial, sans-serif !important;
+            pointer-events: none;
+            font-weight: 500;
+        }
+        
+        /* 工具提示样式优化 */
+        .tooltip {
+            position: absolute;
+            padding: 8px 12px;
+            background: rgba(0, 0, 0, 0.85);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            pointer-events: none;
+            z-index: 1000;
+        }
+    </style>
+</head>
+
+<body style="height: auto;width: auto;">
+    <div class="row" style="margin-top: 0px;display: fill;margin-bottom: 0px;">
+        <ul class="collapsible" data-collapsible="accordion" style="
+        margin-left: 4rem;width: 26rem; display: none;
+    ">
+            <li class="active">
+                <div class="collapsible-header">节点数据</div>
+                <div class="collapsible-body" style="display: block;">
+                    <div class="row">
+                        <form class="col s12">
+                            <div class="row">
+                                <div class="input-field col s12">
+                                    <textarea id="t1" class="materialize-textarea"
+                                        style="border-bottom: 0px;width: 24rem;"></textarea>
+                                    <label for="textarea1">请输入节点数据</label>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </li>
+            <li class="active">
+                <div class="collapsible-header">关系数据</div>
+                <div class="collapsible-body" style="display: block;">
+                    <div class="row">
+                        <form class="col s12">
+                            <div class="row">
+                                <div class="input-field col s12">
+                                    <textarea id="t2" class="materialize-textarea"
+                                        style="border-bottom: 0px;width: 24rem;"></textarea>
+                                    <label for="textarea1">请输入关系数据</label>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </li>
+            <li class="active">
+                <div class="collapsible-header">节点配色</div>
+                <div class="collapsible-body" style="display: block;">
+                    <div class="row">
+                        <form class="col s12">
+                            <div class="row">
+                                <div class="input-field col s12">
+                                    <textarea id="t3" class="materialize-textarea"
+                                        style="border-bottom: 0px;width: 24rem;"></textarea>
+                                    <label for="textarea1">请输入节点配色</label>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </li>
+            <li class="active">
+                <div class="collapsible-header">关系配色</div>
+                <div class="collapsible-body" style="display: block;">
+                    <div class="row">
+                        <form class="col s12">
+                            <div class="row">
+                                <div class="input-field col s12">
+                                    <textarea id="t4" class="materialize-textarea"
+                                        style="border-bottom: 0px;width: 24rem;"></textarea>
+                                    <label for="textarea1">请输入关系配色</label>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </li>
+            <li class="active">
+                <div class="collapsible-header">回显内容</div>
+                <div class="collapsible-body" style="display: block;">
+                    <div class="row">
+                        <form class="col s12">
+                            <div class="row">
+                                <div class="input-field col s12">
+                                    <textarea id="t5" class="materialize-textarea"
+                                        style="border-bottom: 0px;width: 24rem;"></textarea>
+                                    <label for="textarea1">请输入回显内容</label>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </li>
+            <li class="btn_container">
+                <a class="waves-effect waves-light btn-large" href="javascript:render();">渲染</a>
+            </li>
+        </ul>
+        <div>
+            <div id="container" class="card-image container">
+            </div>
+        </div>
+    </div>
+    <script src="./js/d3.v3.min.js"></script>
+    <script src="./js/jquery-3.4.1.min.js"></script>
+    <script src="./js/materialize.min.js"></script>
+    <script src="./js/kg.js"></script>
+    <script>
+        // 节点数据 - 13种实体类型
+        var t1_text = '{' +
+            '"1":{"name":"Gene","type":"核心实体","size":50},\n' +
+            '"2":{"name":"Tax","type":"分类"},\n' +
+            '"3":{"name":"Biological process","type":"GO术语"},\n' +
+            '"4":{"name":"Cellular Component","type":"GO术语"},\n' +
+            '"5":{"name":"Molecular Function","type":"GO术语"},\n' +
+            '"6":{"name":"Pathway","type":"通路"},\n' +
+            '"7":{"name":"Anatomy","type":"解剖学"},\n' +
+            '"8":{"name":"Disease","type":"疾病"},\n' +
+            '"9":{"name":"Compound","type":"核心实体","size":50},\n' +
+            '"10":{"name":"ATC","type":"分类"},\n' +
+            '"11":{"name":"Side-effect","type":"副作用"},\n' +
+            '"12":{"name":"Pharmacologic class","type":"分类"},\n' +
+            '"13":{"name":"Symptom","type":"症状"}\n' +
+            '}';
+        document.getElementById("t1").value = t1_text;
+        
+        // 关系数据
+        var t2_text = "[\n" +
+            '{ "source":1, "target": 2, "rela": "属于", "type": "关联" },\n' +
+            '{ "source":1, "target": 3, "rela": "参与", "type": "关联" },\n' +
+            '{ "source":1, "target": 4, "rela": "位于", "type": "关联" },\n' +
+            '{ "source":1, "target": 5, "rela": "具有", "type": "关联" },\n' +
+            '{ "source":1, "target": 6, "rela": "参与", "type": "关联" },\n' +
+            '{ "source":1, "target": 7, "rela": "表达于", "type": "关联" },\n' +
+            '{ "source":1, "target": 8, "rela": "关联", "type": "关联" },\n' +
+            '{ "source":1, "target": 9, "rela": "编码", "type": "关联" },\n' +
+            '{ "source":9, "target": 10, "rela": "属于", "type": "关联" },\n' +
+            '{ "source":9, "target": 11, "rela": "引起", "type": "关联" },\n' +
+            '{ "source":9, "target": 12, "rela": "属于", "type": "关联" },\n' +
+            '{ "source":9, "target": 8, "rela": "治疗", "type": "关联" },\n' +
+            '{ "source":8, "target": 13, "rela": "表现为", "type": "关联" }\n' +
+            "]";
+        document.getElementById("t2").value = t2_text;
+        
+        // 节点配色方案 - 橄榄绿主题配色
+        var t3_text = '[' +
+            '{"type":"核心实体","fill":"rgb(249, 235, 249)","stroke":"rgb(162, 84, 162)","text":"rgb(89, 119, 55)"},' +
+            '{"type":"分类","fill":"rgb(232, 245, 233)","stroke":"rgb(76, 175, 80)","text":"rgb(89, 119, 55)"},' +
+            '{"type":"GO术语","fill":"rgb(227, 242, 253)","stroke":"rgb(33, 150, 243)","text":"rgb(55, 71, 79)"},' +
+            '{"type":"通路","fill":"rgb(255, 243, 224)","stroke":"rgb(255, 152, 0)","text":"rgb(55, 71, 79)"},' +
+            '{"type":"解剖学","fill":"rgb(252, 228, 236)","stroke":"rgb(233, 30, 99)","text":"rgb(55, 71, 79)"},' +
+            '{"type":"疾病","fill":"rgb(255, 235, 238)","stroke":"rgb(244, 67, 54)","text":"rgb(55, 71, 79)"},' +
+            '{"type":"副作用","fill":"rgb(255, 243, 224)","stroke":"rgb(255, 152, 0)","text":"rgb(55, 71, 79)"},' +
+            '{"type":"症状","fill":"rgb(225, 245, 254)","stroke":"rgb(0, 188, 212)","text":"rgb(55, 71, 79)"}' +
+            ']';
+        document.getElementById("t3").value = t3_text;
+        
+        // 关系配色
+        var t4_text = '[' +
+            '{"type":"关联","color":"rgb(89, 119, 55)"}' +
+            ']';
+        document.getElementById("t4").value = t4_text;
+        
+        // 回显内容
+        var t5_text = '';
+        document.getElementById("t5").value = t5_text;
+
+        // 内容钩子函数 - 鼠标悬停时显示
+        contentHook = function (item) {
+            var sizeInfo = item.size ? `<br/><small style="color:#666">节点大小: ${item.size}</small>` : '';
+            return `<div style="font-weight:bold;color:#597737">${item.name}</div>
+                    <div style="font-size:12px;color:#666">类型: ${item.type}</div>${sizeInfo}`;
+        }
+
+        function render() {
+            try {
+                $("svg").remove();
+                var data = {};
+                data.nodes = JSON.parse(document.getElementById("t1").value);
+                data.links = JSON.parse(document.getElementById("t2").value);
+                
+                var config = {
+                    // 鼠标mouseover后的弹窗
+                    content: document.getElementById("t5").value,
+                    contentHook: contentHook,
+                    // 节点配色方案
+                    nodeColor: JSON.parse(document.getElementById("t3").value),
+                    // 连接线配色方案
+                    linkColor: JSON.parse(document.getElementById("t4").value),
+                    // 画布大小
+                    width: document.getElementById("container").clientWidth,
+                    height: document.getElementById("container").clientHeight
+                };
+                
+                // 为没有size的节点设置默认大小
+                Object.keys(data.nodes).forEach(function(key) {
+                    if (!data.nodes[key].size) {
+                        data.nodes[key].size = 35;
+                    }
+                });
+                
+                initKG(data, config, "#container");
+            } catch (err) {
+                console.error('渲染异常:', err);
+                if (typeof Materialize !== 'undefined') {
+                    Materialize.toast('渲染存在异常: ' + err.message, 2000);
+                }
+            }
+        }
+        
+        // 窗口大小改变时重新渲染
+        window.addEventListener('resize', function() {
+            setTimeout(function() {
+                render();
+            }, 200);
+        });
+        
+        // 初始渲染
+        $(document).ready(function() {
+            render();
+        });
+    </script>
+</body>
+
+</html>

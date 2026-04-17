@@ -1,5 +1,6 @@
 // 全局样式变量
-@primary-color: #1890ff;
+@primary-color: #2A9D8F;  // 医疗青蓝（专业严谨）
+@accent-color: #81C784;  // 生命翠绿（治愈希望）
 @success-color: #52c41a;
 @warning-color: #faad14;
 @error-color: #f5222d;
@@ -31,7 +32,7 @@ html, body {
   font-size: @font-size-base;
   line-height: 1.5;
   color: @text-color;
-  background-color: #f0f2f5;
+  background-color: var(--medical-light-gray);
 }
 
 // 布局样式
@@ -40,9 +41,9 @@ html, body {
 }
 
 .app-header {
-  background: #fff;
+  background: linear-gradient(135deg, @primary-color 0%, lighten(@primary-color, 5%) 50%, @accent-color 100%);
   padding: 0 24px;
-  box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
+  box-shadow: var(--shadow-medical);
   position: fixed;
   width: 100%;
   z-index: 1;
@@ -75,15 +76,18 @@ html, body {
   padding: 24px;
   margin-top: 64px;
   min-height: calc(100vh - 64px);
+  background-color: var(--bg-primary);  /* 使用纯白背景 */
 }
 
 // 卡片样式
 .ant-card {
   border-radius: @border-radius-base;
   box-shadow: @box-shadow-base;
+  background-color: var(--bg-secondary);  /* 使用浅灰背景 */
 
   .ant-card-head {
-    border-bottom: 1px solid @border-color-base;
+    border-bottom: 1px solid var(--medical-gray);
+    background-color: var(--bg-secondary);  /* 使用浅灰背景 */
   }
 }
 
@@ -126,11 +130,11 @@ html, body {
 // 统计数字样式
 .ant-statistic {
   .ant-statistic-title {
-    color: @text-color-secondary;
+    color: var(--text-secondary);
   }
   
   .ant-statistic-content {
-    color: @heading-color;
+    color: var(--text-primary);
   }
 }
 

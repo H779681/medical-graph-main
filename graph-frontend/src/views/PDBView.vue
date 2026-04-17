@@ -1270,7 +1270,7 @@ export default {
 /* 整体页面样式 */
 .pdb-page {
   min-height: 100vh;
-  background: #FAFAFA; /* 浅暖灰背景，与深色画布形成对比 */
+  background: var(--bg-secondary); /* ✅ 修复：使用CSS变量支持主题切换 */
   padding: 60px 40px;
   font-family: 'Avenir', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   position: relative;

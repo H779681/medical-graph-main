@@ -120,7 +120,7 @@ const logout = ()=>{
 
 .footer {
   text-align: center;
-  background: #efefef;
+  background: var(--bg-tertiary); /* ✅ 修复：使用CSS变量 */
   margin-top: 20px;
 }
 
@@ -129,13 +129,13 @@ const logout = ()=>{
   flex-direction: column;
   align-items: center;
   padding: 24px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* 添加分割线 */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .username {
   margin-top: 12px;
-  color: white;
+  color: rgba(255, 255, 255, 0.95);
   font-size: 16px;
-  font-weight: bold;
+  font-weight: 600;
 }
 </style>

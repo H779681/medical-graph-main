@@ -402,8 +402,8 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  /* 优化：使用医疗主题色渐变，保持专业感 */
-  background: linear-gradient(135deg, #2A9D8F 0%, #1F7A6F 25%, #52B7B0 50%, #81C784 75%, #A5D6A7 100%);
+  /* ✅ 修复：使用CSS变量替代硬编码颜色以支持主题切换 */
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 25%, var(--primary-light) 50%, var(--accent-color) 75%, var(--accent-light) 100%);
   background-size: 400% 400%;
   animation: gradientShift 15s ease infinite;
 }

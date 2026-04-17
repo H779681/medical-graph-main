@@ -995,7 +995,7 @@ const onGraphLoaded = () => {
 }
 
 .highlight {
-  background: rgba(138, 177, 113, 0.2);
+  background: var(--accent-50); /* ✅ 修复：使用CSS变量 */
   border-radius: var(--radius-xs);
   padding: 1px 4px;
   font-weight: var(--font-weight-medium);
@@ -1004,7 +1004,7 @@ const onGraphLoaded = () => {
 }
 
 .highlight:hover {
-  background: rgba(138, 177, 113, 0.35);
+  background: var(--accent-100);
 }
 
 /* 响应式设计 - 优化移动端体验 */

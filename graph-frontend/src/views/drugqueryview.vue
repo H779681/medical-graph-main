@@ -541,13 +541,13 @@ export default {
 
 /* 全部 - 橄榄绿主题 */
 .stat-total {
-  background: rgba(89, 119, 55, 0.1);
+  background: var(--primary-50); /* ✅ 修复：使用CSS变量 */
   color: var(--primary-color);
-  border-color: rgba(89, 119, 55, 0.2);
+  border-color: var(--primary-100);
 }
 
 .stat-total:hover {
-  background: rgba(89, 119, 55, 0.15);
+  background: var(--primary-100);
 }
 
 .stat-total.active {
@@ -560,58 +560,61 @@ export default {
 
 /* 认证 - 成功绿 */
 .stat-approved {
-  background: rgba(82, 196, 26, 0.1);
+  background: var(--success-bg); /* ✅ 修复：使用CSS变量 */
   color: var(--success);
-  border-color: rgba(82, 196, 26, 0.2);
+  border-color: var(--success-border);
 }
 
 .stat-approved:hover {
-  background: rgba(82, 196, 26, 0.15);
+  background: var(--success-light);
+  opacity: 0.7;
 }
 
 .stat-approved.active {
-  background: linear-gradient(135deg, #52c41a 0%, #73d13d 100%);
+  background: linear-gradient(135deg, var(--success) 0%, var(--success-light) 100%);
   color: var(--white);
   border-color: var(--success);
-  box-shadow: 0 4px 12px rgba(82, 196, 26, 0.3);
+  box-shadow: var(--shadow-success);
   font-weight: var(--font-weight-semibold);
 }
 
 /* 实验 - 信息蓝 */
 .stat-investigational {
-  background: rgba(24, 144, 255, 0.1);
+  background: var(--info-bg); /* ✅ 修复：使用CSS变量 */
   color: var(--info);
-  border-color: rgba(24, 144, 255, 0.2);
+  border-color: var(--info-border);
 }
 
 .stat-investigational:hover {
-  background: rgba(24, 144, 255, 0.15);
+  background: var(--info-light);
+  opacity: 0.7;
 }
 
 .stat-investigational.active {
-  background: linear-gradient(135deg, #1890ff 0%, #40a9ff 100%);
+  background: linear-gradient(135deg, var(--info) 0%, var(--info-light) 100%);
   color: var(--white);
   border-color: var(--info);
-  box-shadow: 0 4px 12px rgba(24, 144, 255, 0.3);
+  box-shadow: var(--shadow-primary);
   font-weight: var(--font-weight-semibold);
 }
 
 /* 撤回 - 警告红 */
 .stat-withdrawn {
-  background: rgba(255, 77, 79, 0.1);
+  background: var(--error-bg); /* ✅ 修复：使用CSS变量 */
   color: var(--error);
-  border-color: rgba(255, 77, 79, 0.2);
+  border-color: var(--error-border);
 }
 
 .stat-withdrawn:hover {
-  background: rgba(255, 77, 79, 0.15);
+  background: var(--error-light);
+  opacity: 0.7;
 }
 
 .stat-withdrawn.active {
-  background: linear-gradient(135deg, #ff4d4f 0%, #ff7875 100%);
+  background: linear-gradient(135deg, var(--error) 0%, var(--error-light) 100%);
   color: var(--white);
   border-color: var(--error);
-  box-shadow: 0 4px 12px rgba(255, 77, 79, 0.3);
+  box-shadow: var(--shadow-primary);
   font-weight: var(--font-weight-semibold);
 }
 

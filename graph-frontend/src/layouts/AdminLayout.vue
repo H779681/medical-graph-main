@@ -123,40 +123,42 @@ const handleLogout = ()=>{
 /* 侧边栏样式 */
 .admin-sider {
   box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
-  color: white;
+  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
 }
 
 /* 管理员信息卡片样式 */
 .admin-info {
   padding: 30px 20px;
   text-align: center;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .admin-avatar {
   background-color: var(--bg-primary);
   margin-bottom: var(--spacing-4);
-  border: 3px solid rgba(255, 255, 255, 0.2);
+  border: 3px solid rgba(255, 255, 255, 0.3);
 }
 
 .admin-details {
-  color: white;
+  color: rgba(255, 255, 255, 0.95);
 }
 
 .admin-name {
   margin: 0;
   font-size: 16px;
-  font-weight: 500;
-  color: white;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.95);
 }
 
 .admin-role {
   display: inline-block;
   margin-top: 5px;
   padding: 3px 10px;
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.25);
   border-radius: 12px;
   font-size: 12px;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
 }
 
 /* 菜单样式 */
@@ -169,19 +171,21 @@ const handleLogout = ()=>{
 .admin-menu :deep(.ant-menu-item) {
   margin: 5px 10px !important;
   border-radius: 6px !important;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.85);
   height: 45px;
   line-height: 45px;
+  font-weight: 500;
+  transition: all 0.3s ease;
 }
 
 .admin-menu :deep(.ant-menu-item-selected) {
-  background: rgba(255, 255, 255, 0.2) !important;
+  background: rgba(255, 255, 255, 0.25) !important;
   color: white !important;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .admin-menu :deep(.ant-menu-item:hover) {
-  background: rgba(255, 255, 255, 0.1) !important;
+  background: rgba(255, 255, 255, 0.15) !important;
   color: white !important;
 }
 
@@ -192,7 +196,7 @@ const handleLogout = ()=>{
 /* 退出登录特殊样式 */
 .logout-item {
   margin-top: 20px !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
   padding-top: 10px !important;
 }
 
@@ -200,7 +204,7 @@ const handleLogout = ()=>{
 .admin-content {
   padding: 24px;
   margin-left: 220px !important;
-  background: #f5f7fa;
+  background: var(--bg-secondary); /* ✅ 修复：使用CSS变量 */
   min-height: calc(100vh - 48px);
 }
 </style>

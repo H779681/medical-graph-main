@@ -480,10 +480,10 @@ export default {
 /* 底部操作栏 */
 .detail-footer {
   padding: 20px 32px;
-  border-top: 1px solid #f0f0f0;
+  border-top: 1px solid var(--border-light);
   display: flex;
   justify-content: flex-end;
-  background: #fafafa;
+  background: var(--bg-secondary); /* ✅ 修复：使用CSS变量 */
   border-radius: 0 0 16px 16px;
 }
 
@@ -584,4 +584,3 @@ export default {
     transform: translateY(-8px);
   }
 }
-</style>

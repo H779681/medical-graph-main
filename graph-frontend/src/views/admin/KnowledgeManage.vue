@@ -1,6 +1,6 @@
 <template>
   <a-layout style="min-height: 100vh;">
-    <a-layout-content style="padding: 24px; background: #fff;">
+    <a-layout-content :style="{ padding: '24px', background: 'var(--bg-primary)' }">
       <div style="max-width: 100%; margin: 0 auto;">
         <div style="display: flex; flex-direction: row; justify-content: space-around">
 

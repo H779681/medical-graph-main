@@ -42,6 +42,11 @@
           <router-link to="/contact">联系我们</router-link>
         </a-menu-item>
       </a-menu>
+      
+      <!-- 主题切换按钮 -->
+      <div class="theme-toggle-container">
+        <ThemeToggle />
+      </div>
     </a-layout-header>
     <a-layout-content class="content">
       <router-view></router-view>
@@ -53,11 +58,14 @@
 </template>
 
 <script setup>
-import { ref, watch } from 'vue'
+import { ref, watch, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
+import ThemeToggle from '@/components/ThemeToggle.vue'
+import { useThemeStore } from '@/stores/themeStore'
 
 const route = useRoute()
 const selectedKeys = ref(['home'])
+const themeStore = useThemeStore()
 
 // 监听路由变化，更新导航栏选中状态
 watch(
@@ -81,6 +89,11 @@ watch(
   },
   { immediate: true }
 )
+
+// 组件挂载时初始化主题
+onMounted(() => {
+  themeStore.initTheme()
+})
 </script>
 
 <style scoped>
@@ -91,32 +104,84 @@ watch(
 .header {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   padding: 0 24px;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 50%, var(--accent-color) 100%);
+  box-shadow: var(--shadow-medical);
+  position: relative;
 }
 
 .logo {
   color: white;
   font-size: 20px;
   font-weight: bold;
-  margin-right: 48px;
+  margin-right: 24px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+
+/* 主题切换按钮容器 */
+.theme-toggle-container {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
 }
 
 .content {
-  background: #f0f2f5;
+  background: var(--bg-primary);
   min-height: calc(100vh - 64px - 70px);
+  transition: background-color var(--transition-base);
 }
 
 .footer {
   text-align: center;
-  background: #f0f2f5;
+  background: var(--bg-secondary);
   padding: 24px 50px;
+  border-top: 1px solid var(--medical-gray);
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+  transition: all var(--transition-base);
 }
 
 :deep(.ant-menu-item a) {
-  color: rgba(255, 255, 255, 0.65);
+  color: #FFFFFF !important;  /* 强制使用纯白色，确保在深色菜单背景上可读 */
+  opacity: 0.9;
+  font-weight: 500;
+  transition: all var(--transition-fast);
+}
+
+:deep(.ant-menu-item:hover a) {
+  color: #FFFFFF !important;
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-sm);
 }
 
 :deep(.ant-menu-item-selected a) {
-  color: white;
+  color: #FFFFFF !important;
+  font-weight: 600;
 }
-</style>
+
+/* 响应式设计 */
+@media (max-width: 1024px) {
+  .header {
+    padding: 0 16px;
+  }
+  
+  .logo {
+    font-size: 18px;
+    margin-right: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .logo {
+    font-size: 16px;
+  }
+  
+  .footer {
+    padding: 16px 24px;
+    font-size: var(--font-size-xs);
+  }
+}

@@ -1,0 +1,91 @@
+// 按钮样式 - 融合"治愈感"与"严谨性"
+
+.ant-btn {
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+
+  &-primary {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow-sm);
+    color: var(--text-inverse);
+
+    &:hover {
+      background: var(--primary-light);
+      border-color: var(--primary-light);
+      box-shadow: var(--shadow-medical);
+      transform: translateY(-1px);
+    }
+
+    &:active {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      transform: translateY(0);
+    }
+  }
+
+  &-default {
+    border-color: var(--medical-gray);
+
+    &:hover {
+      color: var(--primary-color);
+      border-color: var(--primary-color);
+      background-color: rgba(42, 157, 143, 0.05);
+    }
+  }
+
+  &-dashed {
+    &:hover {
+      color: var(--primary-color);
+      border-color: var(--primary-color);
+    }
+  }
+
+  &-text {
+    &:hover {
+      color: var(--primary-color);
+    }
+  }
+
+  &-link {
+    &:hover {
+      color: var(--primary-color);
+    }
+  }
+}
+
+// 特殊按钮样式
+.ant-btn-success {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+
+  &:hover {
+    background: var(--accent-light);
+    border-color: var(--accent-light);
+    box-shadow: var(--shadow-healing);
+  }
+}
+
+// 按钮组样式
+.ant-btn-group {
+  .ant-btn {
+    &:not(:last-child) {
+      border-right-color: var(--medical-gray);
+    }
+
+    &:hover {
+      z-index: 1;
+    }
+  }
+}
+
+// 按钮尺寸
+.ant-btn-sm {
+  padding: 0 7px;
+  font-size: var(--font-size-sm);
+}
+
+.ant-btn-lg {
+  padding: 7px 15px;
+  font-size: var(--font-size-lg);
+}

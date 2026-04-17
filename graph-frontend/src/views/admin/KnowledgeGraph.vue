@@ -383,13 +383,13 @@ export default {
 .knowledge-graph {
   width: 100%;
   height: calc(100vh - 64px);
-  background-color: #f5f5f5;
+  background-color: var(--bg-tertiary); /* 优化：使用三级背景色 */
   position: relative;
   overflow: hidden;
 }
 
 svg {
-  border: 1px solid #ddd;
+  border: 1px solid var(--border-light);
   cursor: default;
 }
 

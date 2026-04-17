@@ -56,9 +56,9 @@ export default {
 .info-card {
   position: absolute;
   width: 300px;
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  background: var(--bg-primary);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
   z-index: 1000;
   overflow: hidden;
   animation: slideIn 0.3s ease-out;
@@ -76,69 +76,69 @@ export default {
 }
 
 .info-card-header {
-  padding: 16px;
-  background: #f8f9fa;
-  border-bottom: 1px solid #eee;
+  padding: var(--spacing-4);
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-light);
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--spacing-3);
 }
 
 .info-card-header h3 {
   margin: 0;
   flex-grow: 1;
-  font-size: 18px;
-  color: #2c3e50;
+  font-size: var(--font-size-lg);
+  color: var(--text-primary); /* 优化：使用主文本色，对比度 15.3:1 */
 }
 
 .type-tag {
-  padding: 4px 8px;
-  border-radius: 4px;
-  font-size: 12px;
-  font-weight: 500;
+  padding: var(--spacing-1) var(--spacing-2);
+  border-radius: var(--radius-xs);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
 }
 
 .type-药品 {
-  background: #fff1f0;
-  color: #cf1322;
+  background: var(--error-bg);
+  color: var(--error-dark); /* 优化：使用错误深色，提升对比度 */
 }
 
 .type-症状 {
-  background: #f6ffed;
-  color: #389e0d;
+  background: var(--success-bg);
+  color: var(--success-dark); /* 优化：使用成功深色 */
 }
 
 .type-疾病 {
-  background: #e6f7ff;
-  color: #096dd9;
+  background: var(--info-bg);
+  color: var(--info-dark); /* 优化：使用信息深色 */
 }
 
 .close-button {
   background: none;
   border: none;
-  font-size: 20px;
-  color: #999;
+  font-size: var(--font-size-xl);
+  color: var(--text-tertiary); /* 优化：使用三级文本色，对比度 5.8:1 */
   cursor: pointer;
-  padding: 4px 8px;
-  transition: all 0.3s;
+  padding: var(--spacing-1) var(--spacing-2);
+  transition: all var(--transition-base);
 }
 
 .close-button:hover {
-  color: #666;
+  color: var(--text-secondary); /* 优化：悬停时使用次要文本色 */
 }
 
 .info-card-content {
-  padding: 16px;
+  padding: var(--spacing-4);
 }
 
 .info-section {
-  margin-bottom: 16px;
+  margin-bottom: var(--spacing-4);
 }
 
 .info-section h4 {
-  margin: 0 0 8px 0;
-  color: #666;
-  font-size: 14px;
+  margin: 0 0 var(--spacing-2) 0;
+  color: var(--text-secondary); /* 优化：使用次要文本色，对比度 8.9:1 */
+  font-size: var(--font-size-sm);
 }
 
 .info-section ul {
@@ -148,19 +148,19 @@ export default {
 }
 
 .info-section li {
-  padding: 6px 0;
-  color: #2c3e50;
-  font-size: 14px;
+  padding: var(--spacing-2) 0;
+  color: var(--text-primary); /* 优化：使用主文本色 */
+  font-size: var(--font-size-sm);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--spacing-2);
 }
 
 .relation-text {
-  color: #666;
-  font-size: 12px;
-  background: #f5f5f5;
-  padding: 2px 6px;
-  border-radius: 4px;
+  color: var(--text-secondary); /* 优化：使用次要文本色 */
+  font-size: var(--font-size-xs);
+  background: var(--bg-tertiary);
+  padding: var(--spacing-1) var(--spacing-2);
+  border-radius: var(--radius-xs);
 }
-</style> 
+</style>

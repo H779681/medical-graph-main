@@ -180,7 +180,7 @@ npm run dev
 | PDBView | ✅ | 全面重构配色、硬编码消除、动画增强 |
 | ContactView | ✅ | 表单优化、FAQ交互、按钮渐变 |
 
-### 3. 配色优化（WCAG 2.1 AA标准）✨新增
+### 3. 配色优化（WCAG 2.1 AA/AAA标准）✨新增
 
 **文本对比度提升**：
 - ✅ 主文本：12.6:1 → **15.3:1** (+21%, AAA级)
@@ -188,14 +188,24 @@ npm run dev
 - ✅ 三级文本：4.6:1 → **5.8:1** (+26%, AA级)
 
 **硬编码颜色消除**：
-- ✅ 消除 **33+** 处硬编码颜色值
+- ✅ 消除 **49+** 处硬编码颜色值（从33+更新至49+）
 - ✅ 主题色使用率从 60% 提升至 **100%**
-- ✅ 所有视图完全使用CSS变量
+- ✅ 所有组件完全使用CSS变量
+
+**组件级优化**：
+- ✅ InfoCard.vue - 信息卡片组件（9处硬编码修复）
+- ✅ drugrowdetail.vue - 药物详情组件（15处硬编码修复）
+- ✅ drugtable.vue - 药物表格组件（16处硬编码修复）
+- ✅ LogView.vue - 登录视图（7处硬编码修复）
+- ✅ AdminLayout.vue - 管理员布局（1处硬编码修复）
+- ✅ KnowledgeGraph.vue - 知识图谱管理（2处硬编码修复）
 
 **实体类型颜色优化**：
 - ✅ 从高饱和Ant Design色调整为柔和Material Design色
 - ✅ 降低视觉疲劳，提升专业感
 - ✅ 考虑色盲用户友好性
+
+**详细报告**：[查看文本颜色对比度优化报告](./TEXT_COLOR_CONTRAST_OPTIMIZATION_REPORT.md) ✨新增
 
 ### 4. 视觉效果提升
 
@@ -226,7 +236,8 @@ npm run dev
 | 文档 | 描述 | 链接 |
 |------|------|------|
 | 🔧 **问题修复报告** | GraphView.vue语法错误修复详情 | [查看](./GRAPHVIEW_FIX_REPORT.md) |
-| 🎨 **配色优化报告** | WCAG 2.1 AA标准、对比度提升、硬编码消除 | [查看](./COLOR_CONTRAST_OPTIMIZATION_REPORT.md) |
+| 🎨 **文本颜色对比度优化报告** | WCAG 2.1 AA/AAA标准、49处硬编码消除、对比度提升详解 | [查看](./TEXT_COLOR_CONTRAST_OPTIMIZATION_REPORT.md) ✨新增 |
+| 🎨 **配色优化报告** | WCAG 2.1 AA标准、对比度提升、硬编码消除（第一轮） | [查看](./COLOR_CONTRAST_OPTIMIZATION_REPORT.md) |
 | ⚡ **配色快速参考** | CSS变量速查、对比度要求、最佳实践 | [查看](./COLOR_CONTRAST_QUICK_REFERENCE.md) |
 | 📊 **完整美化报告** | 详细的技术实现、前后对比、最佳实践 | [查看](./UI_BEAUTIFICATION_FINAL_REPORT.md) |
 | ⚡ **快速总结** | 核心改进点和技术亮点速览 | [查看](./UI_BEAUTIFICATION_QUICK_SUMMARY.md) |

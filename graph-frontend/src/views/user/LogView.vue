@@ -1,8 +1,8 @@
 <template>
-  <a-row type="flex" justify="center" align="middle" style="height: 100vh; background: linear-gradient(135deg, #6a11cb, #2575fc);">
+  <a-row type="flex" justify="center" align="middle" style="height: 100vh; background: var(--primary-gradient);">
     <a-col :xs="22" :sm="16" :md="12" :lg="8" :xl="6">
-      <a-card :bordered="false" style="border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);">
-        <h2 style="text-align: center; margin-bottom: 24px; color: #1890ff;">医药知识图谱系统</h2>
+      <a-card :bordered="false" style="border-radius: var(--radius-lg); box-shadow: var(--shadow-xl);">
+        <h2 style="text-align: center; margin-bottom: var(--spacing-6); color: var(--primary-color);">医药知识图谱系统</h2>
         <a-form :model="formState" @finish="handleLogin">
           <a-form-item
               name="username"
@@ -14,7 +14,7 @@
                 size="large"
             >
               <template #prefix>
-                <UserOutlined style="color: rgba(0, 0, 0, 0.25)" />
+                <UserOutlined style="color: var(--text-tertiary)" />
               </template>
             </a-input>
           </a-form-item>
@@ -29,7 +29,7 @@
                 size="large"
             >
               <template #prefix>
-                <LockOutlined style="color: rgba(0, 0, 0, 0.25)" />
+                <LockOutlined style="color: var(--text-tertiary)" />
               </template>
             </a-input-password>
           </a-form-item>
@@ -104,36 +104,36 @@ async function handleLogin() {
   backdrop-filter: blur(10px);
 }
 .ant-form-item-label label {
-  font-weight: bold;
+  font-weight: var(--font-weight-bold);
 }
 
 .button-group {
   display: flex;
   flex-direction: column;
-  gap: 16px; /* 按钮之间的间距 */
+  gap: var(--spacing-4);
 }
 
 .login-button {
-  background-color: #1890ff; /* 主按钮背景色 */
-  border-color: #1890ff; /* 主按钮边框色 */
-  color: #fff; /* 主按钮文字颜色 */
+  background-color: var(--primary-color); /* 优化：使用主题色 */
+  border-color: var(--primary-color);
+  color: var(--text-inverse);
 }
 
 .register-button {
-  background-color: #fff; /* 次按钮背景色 */
-  border-color: #d9d9d9; /* 次按钮边框色 */
-  color: rgba(0, 0, 0, 0.85); /* 次按钮文字颜色 */
+  background-color: var(--bg-primary);
+  border-color: var(--border-medium);
+  color: var(--text-primary);
 }
 
 /* 鼠标悬停效果 */
 .login-button:hover {
-  background-color: #40a9ff;
-  border-color: #40a9ff;
+  background-color: var(--primary-light);
+  border-color: var(--primary-light);
 }
 
 .register-button:hover {
-  background-color: #f5f5f5;
-  border-color: #d9d9d9;
+  background-color: var(--bg-tertiary);
+  border-color: var(--border-dark);
 }
 
 /* 响应式布局 */

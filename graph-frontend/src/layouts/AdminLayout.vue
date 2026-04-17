@@ -134,8 +134,8 @@ const handleLogout = ()=>{
 }
 
 .admin-avatar {
-  background-color: #fff;
-  margin-bottom: 15px;
+  background-color: var(--bg-primary);
+  margin-bottom: var(--spacing-4);
   border: 3px solid rgba(255, 255, 255, 0.2);
 }
 

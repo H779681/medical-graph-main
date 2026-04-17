@@ -222,94 +222,94 @@ export default {
 }
 
 .section-title {
-  font-size: 1.3rem;
-  font-weight: 600;
-  color: #333;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary); /* 优化：使用主文本色，对比度 15.3:1 */
   margin: 0;
   letter-spacing: 0.5px;
 }
 
 .record-count {
-  font-size: 0.9rem;
-  color: #666;
-  font-weight: 500;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary); /* 优化：使用次要文本色，对比度 8.9:1 */
+  font-weight: var(--font-weight-medium);
 }
 
 /* 状态主题色 - 标题边框 */
 .table-approved .table-title-bar {
-  border-bottom-color: #52c41a;
+  border-bottom-color: var(--success);
 }
 
 .table-approved .section-title {
-  color: #52c41a;
+  color: var(--success-dark); /* 优化：使用成功深色 */
 }
 
 .table-investigational .table-title-bar {
-  border-bottom-color: #1890ff;
+  border-bottom-color: var(--info);
 }
 
 .table-investigational .section-title {
-  color: #1890ff;
+  color: var(--info-dark); /* 优化：使用信息深色 */
 }
 
 .table-withdrawn .table-title-bar {
-  border-bottom-color: #ff4d4f;
+  border-bottom-color: var(--error);
 }
 
 .table-withdrawn .section-title {
-  color: #ff4d4f;
+  color: var(--error-dark); /* 优化：使用错误深色 */
 }
 
 /* 表格容器 - 适应父容器宽度 */
 .table-container {
-  width: 100%; /* 占据父容器宽度 */
-  max-width: 100%; /* 继承父容器的宽度限制 */
-  margin: 0 auto; /* 居中显示 */
-  overflow-x: auto; /* 允许水平滚动 */
-  overflow-y: auto; /* 保持垂直滚动以支持虚拟滚动 */
-  max-height: 700px; /* 使用max-height而非height */
-  border: 1px solid #e8e8e8;
-  border-radius: 6px;
-  background: white;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: 700px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  background: var(--bg-primary);
   position: relative;
 }
 
 .table-content {
   position: relative;
-  min-height: 200px; /* 最小高度，避免空表格太矮 */
+  min-height: 200px;
 }
 
 /* 数据表格 - 使用auto布局允许列宽自适应 */
 .data-table {
   width: 100%;
-  min-width: 800px; /* 最小宽度确保三列内容完整显示 */
+  min-width: 800px;
   border-collapse: collapse;
-  table-layout: auto; /* 改为auto布局，允许列宽根据内容自适应 */
+  table-layout: auto;
 }
 
 .data-table thead {
-  background: linear-gradient(135deg, #597737 0%, #6b8e44 100%);
+  background: var(--primary-gradient-horizontal);
   position: sticky;
   top: 0;
   z-index: 10;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-md);
 }
 
 .data-table th {
-  padding: 14px 16px; /* 固定内边距 */
+  padding: var(--spacing-4);
   text-align: left;
-  color: white;
-  font-weight: 600;
-  font-size: 0.95rem;
-  border-bottom: 2px solid #4a6330;
-  white-space: nowrap; /* 表头不换行 */
-  height: 50px; /* 固定表头高度 */
-  vertical-align: middle; /* 垂直居中 */
+  color: var(--text-inverse);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-base);
+  border-bottom: 2px solid var(--primary-dark);
+  white-space: nowrap;
+  height: 50px;
+  vertical-align: middle;
   letter-spacing: 0.5px;
 }
 
 .data-table th:first-child {
-  text-align: center; /* 分类列表头居中 */
+  text-align: center;
 }
 
 .data-table th:last-child {
@@ -319,115 +319,115 @@ export default {
 /* 药物名称列宽度设置 */
 .data-table th:nth-child(2),
 .data-table td:nth-child(2) {
-  width: auto; /* 自动宽度 */
-  min-width: 200px; /* 最小宽度确保药物名称可读 */
-  overflow: visible; /* 允许内容完整显示 */
+  width: auto;
+  min-width: 200px;
+  overflow: visible;
 }
 
 .data-table td {
-  padding: 14px 16px; /* 增加内边距，避免文字紧贴边框 */
+  padding: var(--spacing-4);
   text-align: left;
-  color: #333;
-  font-size: 0.9rem;
-  border-bottom: 1px solid #e8e8e8;
-  line-height: 1.5; /* 统一行高 */
-  vertical-align: middle; /* 垂直居中 */
-  overflow: visible; /* 显示完整内容 */
-  text-overflow: clip; /* 不显示省略号 */
-  white-space: normal; /* 允许换行 */
-  height: auto; /* 自动高度，根据内容调整 */
-  min-height: 60px; /* 最小行高 */
+  color: var(--text-primary); /* 优化：使用主文本色 */
+  font-size: var(--font-size-sm);
+  border-bottom: 1px solid var(--border-light);
+  line-height: var(--line-height-normal);
+  vertical-align: middle;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  height: auto;
+  min-height: 60px;
 }
 
 /* 靶点信息列允许换行 */
 .data-table td.targets-cell {
-  white-space: normal; /* 允许换行 */
-  overflow: visible; /* 显示完整内容 */
-  text-overflow: clip; /* 不显示省略号 */
-  line-height: 1.6;
-  vertical-align: top; /* 顶部对齐 */
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: var(--line-height-relaxed);
+  vertical-align: top;
 }
 
 /* 药物名称单元格 - 优化显示，允许完整显示 */
 .drug-name-cell {
   display: flex;
   flex-direction: column;
-  gap: 4px; /* 减小间距 */
-  overflow: visible; /* 允许完整显示 */
+  gap: var(--spacing-1);
+  overflow: visible;
 }
 
 .drug-name {
-  font-weight: 600;
-  color: #333;
-  font-size: 0.9rem;
-  line-height: 1.4;
-  overflow: visible; /* 允许完整显示 */
-  text-overflow: clip; /* 不显示省略号 */
-  white-space: normal; /* 允许换行 */
-  word-break: break-word; /* 长单词可以换行 */
-  overflow-wrap: break-word; /* 允许在单词内换行 */
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary); /* 优化：使用主文本色 */
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-tight);
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: break-word;
 }
 
 .drug-id {
-  font-size: 0.75rem;
-  color: #666;
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary); /* 优化：使用次要文本色 */
   font-family: 'Courier New', monospace;
-  background: #f5f5f5;
-  padding: 2px 8px;
-  border-radius: 4px;
+  background: var(--bg-tertiary);
+  padding: var(--spacing-1) var(--spacing-2);
+  border-radius: var(--radius-xs);
   display: inline-block;
   width: fit-content;
-  white-space: nowrap; /* ID不换行 */
+  white-space: nowrap;
 }
 
 /* 靶点单元格 - 优化显示 */
 .targets-cell {
-  color: #666;
-  font-size: 0.85rem;
-  line-height: 1.8;
-  word-break: break-word; /* 长内容自动换行 */
-  white-space: normal; /* 允许换行 */
+  color: var(--text-secondary); /* 优化：使用次要文本色 */
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+  word-break: break-word;
+  white-space: normal;
 }
 
 /* 分类列 */
 .category-cell {
   text-align: center;
   vertical-align: middle;
-  overflow: visible; /* 确保标签完整显示 */
+  overflow: visible;
 }
 
 .category-tag {
   display: inline-block;
-  padding: 4px 12px;
-  border-radius: 12px;
-  font-size: 0.8rem;
-  font-weight: 600;
+  padding: var(--spacing-1) var(--spacing-3);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
   white-space: nowrap;
 }
 
 /* 认证药物标签 */
 .category-approved {
-  background: rgba(82, 196, 26, 0.1);
-  color: #52c41a;
-  border: 1px solid rgba(82, 196, 26, 0.3);
+  background: var(--success-bg);
+  color: var(--success); /* 优化：使用成功色 */
+  border: 1px solid var(--success-border);
 }
 
 /* 实验药物标签 */
 .category-investigational {
-  background: rgba(24, 144, 255, 0.1);
-  color: #1890ff;
-  border: 1px solid rgba(24, 144, 255, 0.3);
+  background: var(--info-bg);
+  color: var(--info); /* 优化：使用信息色 */
+  border: 1px solid var(--info-border);
 }
 
 /* 撤回药物标签 */
 .category-withdrawn {
-  background: rgba(255, 77, 79, 0.1);
-  color: #ff4d4f;
-  border: 1px solid rgba(255, 77, 79, 0.3);
+  background: var(--error-bg);
+  color: var(--error); /* 优化：使用错误色 */
+  border: 1px solid var(--error-border);
 }
 
 .data-table tbody tr:nth-child(even) {
-  background: #fafafa;
+  background: var(--bg-secondary);
 }
 
 .data-table tbody tr:hover {

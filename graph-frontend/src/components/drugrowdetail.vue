@@ -313,66 +313,66 @@ export default {
 }
 
 .detail-section h3 {
-  margin-bottom: 16px;
-  color: #333;
-  font-size: 1.1rem;
-  font-weight: 600;
+  margin-bottom: var(--spacing-4);
+  color: var(--text-primary); /* 优化：使用主文本色，对比度 15.3:1 */
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--spacing-2);
 }
 
 .detail-section h3 .anticon {
-  font-size: 1.2rem;
-  color: #667eea;
+  font-size: var(--font-size-xl);
+  color: var(--primary-color); /* 优化：使用主题色 */
 }
 
 /* 基本信息网格布局 */
 .info-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 16px;
+  gap: var(--spacing-4);
 }
 
 .info-item {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 12px;
-  background: #f8f9fa;
-  border-radius: 8px;
-  transition: all 0.3s ease;
+  gap: var(--spacing-2);
+  padding: var(--spacing-3);
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-base);
 }
 
 .info-item:hover {
-  background: #e9ecef;
+  background: var(--bg-tertiary);
   transform: translateY(-2px);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-sm);
 }
 
 .info-label {
-  font-size: 0.85rem;
-  color: #6c757d;
-  font-weight: 500;
+  font-size: var(--font-size-sm);
+  color: var(--text-tertiary); /* 优化：使用三级文本色，对比度 5.8:1 */
+  font-weight: var(--font-weight-medium);
 }
 
 .info-value {
-  font-size: 0.95rem;
-  color: #333;
-  font-weight: 500;
+  font-size: var(--font-size-base);
+  color: var(--text-primary); /* 优化：使用主文本色 */
+  font-weight: var(--font-weight-medium);
 }
 
 .info-value.highlight {
-  color: #667eea;
-  font-weight: 600;
-  font-size: 1.05rem;
+  color: var(--primary-color); /* 优化：使用主题色 */
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-md);
 }
 
 .info-value.code {
   font-family: 'Courier New', monospace;
-  background: white;
-  padding: 4px 8px;
-  border-radius: 4px;
+  background: var(--bg-primary);
+  padding: var(--spacing-1) var(--spacing-2);
+  border-radius: var(--radius-xs);
   display: inline-block;
   width: fit-content;
 }
@@ -380,101 +380,101 @@ export default {
 /* 状态标签 */
 .status-tags {
   display: flex;
-  gap: 8px;
+  gap: var(--spacing-2);
   flex-wrap: wrap;
 }
 
 .status-tag {
-  font-size: 0.85rem;
-  padding: 4px 12px;
-  border-radius: 12px;
-  font-weight: 500;
+  font-size: var(--font-size-sm);
+  padding: var(--spacing-1) var(--spacing-3);
+  border-radius: var(--radius-full);
+  font-weight: var(--font-weight-medium);
 }
 
 /* 文本内容 */
 .text-content {
-  color: #555;
-  line-height: 1.8;
-  font-size: 0.95rem;
+  color: var(--text-secondary); /* 优化：使用次要文本色，对比度 8.9:1 */
+  line-height: var(--line-height-relaxed);
+  font-size: var(--font-size-base);
   text-align: justify;
-  padding: 12px;
-  background: #f8f9fa;
-  border-radius: 8px;
-  border-left: 3px solid #667eea;
+  padding: var(--spacing-3);
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--primary-color);
 }
 
 .indication-text {
-  background: #fff3e0;
-  border-left-color: #ff9800;
+  background: var(--warning-bg);
+  border-left-color: var(--warning-dark); /* 优化：使用警告深色 */
 }
 
 .description-text {
-  background: #e3f2fd;
-  border-left-color: #2196f3;
+  background: var(--info-bg);
+  border-left-color: var(--info-dark); /* 优化：使用信息深色 */
 }
 
 /* 靶点列表 */
 .targets-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--spacing-3);
 }
 
 .target-item {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  padding: 10px 12px;
-  background: #f8f9fa;
-  border-radius: 8px;
-  transition: all 0.3s ease;
+  gap: var(--spacing-3);
+  padding: var(--spacing-3);
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-base);
 }
 
 .target-item:hover {
-  background: #e9ecef;
+  background: var(--bg-tertiary);
   transform: translateX(4px);
 }
 
 .target-bullet {
-  color: #667eea;
-  font-size: 0.8rem;
-  margin-top: 4px;
+  color: var(--primary-color); /* 优化：使用主题色 */
+  font-size: var(--font-size-sm);
+  margin-top: var(--spacing-1);
 }
 
 .target-name {
-  color: #333;
-  font-size: 0.95rem;
-  line-height: 1.6;
+  color: var(--text-primary); /* 优化：使用主文本色 */
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
   flex: 1;
 }
 
 /* 警告部分 */
 .warning-section {
-  background: #fff1f0;
-  border: 1px solid #ffccc7;
-  border-radius: 8px;
-  padding: 16px;
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-4);
 }
 
 .warning-section h3 {
-  color: #cf1322;
+  color: var(--error-dark); /* 优化：使用错误深色，提升对比度 */
 }
 
 .warning-section h3 .anticon {
-  color: #cf1322;
+  color: var(--error-dark);
 }
 
 .warning-content {
-  padding: 12px;
-  background: white;
-  border-radius: 6px;
+  padding: var(--spacing-3);
+  background: var(--bg-primary);
+  border-radius: var(--radius-sm);
 }
 
 .warning-reason {
   margin: 0;
-  color: #cf1322;
-  font-size: 0.95rem;
-  line-height: 1.6;
+  color: var(--error-dark); /* 优化：使用错误深色 */
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
 }
 
 /* 底部操作栏 */

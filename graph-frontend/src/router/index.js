@@ -117,6 +117,15 @@ const router = createRouter({
             }
         },
         {
+            path: '/contact',
+            name: 'contact',
+            component: () => import('../views/ContactView.vue'),
+            meta: {
+                title: '联系我们',
+                requiresAuth: false
+            }
+        },
+        {
             path: '/:pathMatch(.*)*',
             name: 'not-found',
             component: () => import('../views/NotFoundView.vue'),

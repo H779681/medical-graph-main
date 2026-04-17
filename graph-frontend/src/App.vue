@@ -35,6 +35,9 @@
         <a-menu-item key="gene-expression">
           <router-link to="/gene-expression">基因分析</router-link>
         </a-menu-item>
+        <a-menu-item key="contact">
+          <router-link to="/contact">联系我们</router-link>
+        </a-menu-item>
       </a-menu>
     </a-layout-header>
     <a-layout-content class="content">
@@ -67,7 +70,8 @@ watch(
       '/pdb': 'pdb',
       '/drug-query': 'drug-query',
       '/drug-interaction': 'drug-interaction',
-      '/gene-expression': 'gene-expression'
+      '/gene-expression': 'gene-expression',
+      '/contact': 'contact'
     }
     selectedKeys.value = [pathMap[newPath] || 'home']
   },

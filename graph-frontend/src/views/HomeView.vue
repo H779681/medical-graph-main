@@ -350,6 +350,12 @@ const navigateTo = (path) => {
   router.push(path)
 }
 
+// 窗口resize处理函数
+const handleResize = () => {
+  entityChart?.resize()
+  relationChart?.resize()
+}
+
 onMounted(() => {
   fetchStatistics()
   
@@ -365,20 +371,14 @@ onMounted(() => {
   }, 100)
 
   // 监听窗口大小变化
-  window.addEventListener('resize', () => {
-    entityChart?.resize()
-    relationChart?.resize()
-  })
+  window.addEventListener('resize', handleResize)
 })
 
 onUnmounted(() => {
   // 销毁图表实例
   entityChart?.dispose()
   relationChart?.dispose()
-  window.removeEventListener('resize', () => {
-    entityChart?.resize()
-    relationChart?.resize()
-  })
+  window.removeEventListener('resize', handleResize)
 })
 </script>
 

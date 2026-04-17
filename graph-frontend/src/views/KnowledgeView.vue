@@ -86,7 +86,7 @@
 
     <!-- 实体详情弹窗 -->
     <a-modal
-      v-model:visible="entityModalVisible"
+      v-model:open="entityModalVisible"
       title="实体详情"
       width="800px"
       @ok="updateEntity"
@@ -135,7 +135,7 @@
 
     <!-- 关系详情弹窗 -->
     <a-modal
-      v-model:visible="relationModalVisible"
+      v-model:open="relationModalVisible"
       title="关系详情"
       width="800px"
       @ok="updateRelation"

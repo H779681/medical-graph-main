@@ -71,25 +71,43 @@
           <a-card title="特征可视化面板">
             <a-tabs v-model:activeKey="activeTab">
               <a-tab-pane key="protein" tab="蛋白质序列">
-                <a-row :gutter="16">
+                <a-row :gutter="24">
                   <a-col :span="12">
-                    <h6>VKORC1 蛋白质序列 (华法林靶点)</h6>
-                    <div class="protein-sequence">
-                      <pre>MWSRRRSGHL<span class="highlight">WAACLVLLSA</span>WHTLRFNSQY
+                    <div class="protein-title-container">
+                      <h5 class="protein-title">VKORC1 蛋白质序列 (华法林靶点)</h5>
+                    </div>
+                    <div class="protein-sequence-container">
+                      <div class="protein-sequence">
+                        <pre>MWSRRRSGHL<span class="highlight">WAACLVLLSA</span>WHTLRFNSQY
 LCKVAQLTSF<span class="highlight">EEMKKGHIYQ</span>EELIKGCTEF
 VGQEPKSLVH<span class="highlight">TVAALAASLA</span>ASVQVLDTCS
 QEEPQTSRED</pre>
-                      <a-alert message="ESM2 - 8M 编码中... 高亮区域表示关键结合位点" type="info" show-icon />
+                      </div>
+                      <a-alert 
+                        message="ESM2 - 8M 编码中... 高亮区域表示关键结合位点" 
+                        type="info" 
+                        show-icon 
+                        class="protein-alert"
+                      />
                     </div>
                   </a-col>
                   <a-col :span="12">
-                    <h6>PTGS1 蛋白质序列 (阿司匹林靶点)</h6>
-                    <div class="protein-sequence">
-                      <pre>MSRQSISLRF<span class="highlight">PLLLLLLSPI</span>LPAVFPGVAS
+                    <div class="protein-title-container">
+                      <h5 class="protein-title">PTGS1 蛋白质序列 (阿司匹林靶点)</h5>
+                    </div>
+                    <div class="protein-sequence-container">
+                      <div class="protein-sequence">
+                        <pre>MSRQSISLRF<span class="highlight">PLLLLLLSPI</span>LPAVFPGVAS
 ANPCCSHPCQ<span class="highlight">NRGVCMSVGF</span>DQYKCDCTRT
 GFYGENCTTPEFLTRIKLLL<span class="highlight">KPTPNTVHYT</span>
 LRSDRVTLGG</pre>
-                      <a-alert message="ESM2 - 8M 编码中... 高亮区域表示关键结合位点" type="info" show-icon />
+                      </div>
+                      <a-alert 
+                        message="ESM2 - 8M 编码中... 高亮区域表示关键结合位点" 
+                        type="info" 
+                        show-icon 
+                        class="protein-alert"
+                      />
                     </div>
                   </a-col>
                 </a-row>
@@ -163,24 +181,23 @@ LRSDRVTLGG</pre>
                 <div class="feature-fusion">
                   <img src="/drug-interaction/特征融合流程动画.webp" class="img-fluid" alt="特征融合流程">
                 </div>
-                <a-row :gutter="16" class="mt-3">
-                  <img src="/drug-interaction/color.webp" style="height: 100px;">
+                <a-row :gutter="16" class="mt-3" style="display: flex; align-items: stretch;">
                   <a-col :span="8">
-                    <a-card size="small">
+                    <a-card size="small" style="height: 100%;">
                       <h6 class="card-title">底层</h6>
-                      <p class="card-text"><small>三种特征独立处理</small></p>
+                      <p class="card-text">三种特征独立处理</p>
                     </a-card>
                   </a-col>
                   <a-col :span="8">
-                    <a-card size="small">
+                    <a-card size="small" style="height: 100%;">
                       <h6 class="card-title">中层</h6>
-                      <p class="card-text"><small>AF层多头注意力流动</small></p>
+                      <p class="card-text">AF层多头注意力流动</p>
                     </a-card>
                   </a-col>
                   <a-col :span="8">
-                    <a-card size="small">
+                    <a-card size="small" style="height: 100%;">
                       <h6 class="card-title">顶层</h6>
-                      <p class="card-text"><small>TPF层特征乘积运算</small></p>
+                      <p class="card-text">TPF层特征乘积运算</p>
                     </a-card>
                   </a-col>
                 </a-row>
@@ -293,17 +310,20 @@ LRSDRVTLGG</pre>
 
             <!-- 性能指标 -->
             <a-col :span="10">
-              <a-card title="性能指标" :style="{ height: '880px' }">
-                <a-table 
-                  :dataSource="performanceData" 
-                  :columns="performanceColumns" 
-                  :pagination="false"
-                  bordered
-                />
-                <div class="visualization-container mt-3">
-                  <div class="text-center">
-                    <p style="margin: 0px;">ROC曲线 (AUC = 0.94)</p>
-                    <img src="/drug-interaction/ROC.webp" alt="ROC曲线" style="width: 380px; height: 340px; cursor: pointer;" @click="window.open('/drug-interaction/ROC.webp')">
+              <a-card title="性能指标">
+                <div class="performance-container">
+                  <a-table 
+                    :dataSource="performanceData" 
+                    :columns="performanceColumns" 
+                    :pagination="false"
+                    bordered
+                    size="small"
+                  />
+                  <div class="visualization-container">
+                    <div class="text-center">
+                      <h6 style="margin-bottom: 12px;">ROC曲线 (AUC = 0.94)</h6>
+                      <img src="/drug-interaction/ROC.webp" alt="ROC曲线" style="max-width: 100%; height: auto; cursor: pointer;" @click="window.open('/drug-interaction/ROC.webp')">
+                    </div>
                   </div>
                 </div>
               </a-card>
@@ -325,6 +345,76 @@ const drug1Input = ref('')
 const drug2Input = ref('')
 const drug1Info = ref({ show: false, name: '', englishName: '', formula: '', id: '', targetProteins: [] })
 const drug2Info = ref({ show: false, name: '', englishName: '', formula: '', id: '', targetProteins: [] })
+
+// 预设药物数据库（支持中文名、英文名、DrugBank ID搜索）
+const drugDatabase = {
+  // 华法林
+  '华法林': {
+    name: '华法林',
+    englishName: 'Warfarin',
+    formula: 'C₁₉H₁₆O₄',
+    id: 'DB00682',
+    targetProteins: ['VKORC1', 'CYP2C9']
+  },
+  'warfarin': {
+    name: '华法林',
+    englishName: 'Warfarin',
+    formula: 'C₁₉H₁O₄',
+    id: 'DB00682',
+    targetProteins: ['VKORC1', 'CYP2C9']
+  },
+  'db00682': {
+    name: '华法林',
+    englishName: 'Warfarin',
+    formula: 'C₁₉H₁₆O₄',
+    id: 'DB00682',
+    targetProteins: ['VKORC1', 'CYP2C9']
+  },
+  // 阿司匹林
+  '阿司匹林': {
+    name: '阿司匹林',
+    englishName: 'Aspirin',
+    formula: 'C₉H₈O₄',
+    id: 'DB00945',
+    targetProteins: ['PTGS1', 'PTGS2']
+  },
+  'aspirin': {
+    name: '阿司匹林',
+    englishName: 'Aspirin',
+    formula: 'C₉H₈O₄',
+    id: 'DB00945',
+    targetProteins: ['PTGS1', 'PTGS2']
+  },
+  'db00945': {
+    name: '阿司匹林',
+    englishName: 'Aspirin',
+    formula: 'C₉H₈O₄',
+    id: 'DB00945',
+    targetProteins: ['PTGS1', 'PTGS2']
+  },
+  // 可以添加更多药物...
+  '布洛芬': {
+    name: '布洛芬',
+    englishName: 'Ibuprofen',
+    formula: 'C₁₃H₁₈O₂',
+    id: 'DB01050',
+    targetProteins: ['PTGS1', 'PTGS2']
+  },
+  'ibuprofen': {
+    name: '布洛芬',
+    englishName: 'Ibuprofen',
+    formula: 'C₁₃H₁₈O₂',
+    id: 'DB01050',
+    targetProteins: ['PTGS1', 'PTGS2']
+  },
+  'db01050': {
+    name: '布洛芬',
+    englishName: 'Ibuprofen',
+    formula: 'C₁₃H₁₈O₂',
+    id: 'DB01050',
+    targetProteins: ['PTGS1', 'PTGS2']
+  }
+}
 
 // 知识图谱加载状态
 const graphLoading = ref(true)
@@ -372,8 +462,44 @@ const performanceColumns = [
 
 // 搜索药物方法
 const searchDrug = (drugType) => {
-  // TODO: 实现实际的药物搜索逻辑
-  console.log(`Searching for ${drugType}`)
+  // 获取输入值
+  const inputValue = drugType === 'drug1' ? drug1Input.value : drug2Input.value
+  
+  // 输入验证
+  if (!inputValue || inputValue.trim() === '') {
+    message.warning('请输入药物名称或ID')
+    return
+  }
+  
+  // 标准化输入（转小写、去空格）
+  const normalizedInput = inputValue.trim().toLowerCase()
+  
+  // 在数据库中查找药物
+  const drugData = drugDatabase[normalizedInput]
+  
+  if (drugData) {
+    // 找到药物，更新显示信息
+    if (drugType === 'drug1') {
+      drug1Info.value = {
+        show: true,
+        ...drugData
+      }
+    } else {
+      drug2Info.value = {
+        show: true,
+        ...drugData
+      }
+    }
+    message.success(`已找到药物: ${drugData.name}`)
+  } else {
+    // 未找到药物
+    if (drugType === 'drug1') {
+      drug1Info.value.show = false
+    } else {
+      drug2Info.value.show = false
+    }
+    message.error(`未找到药物: ${inputValue}，请检查输入或使用示例药物（华法林、阿司匹林、布洛芬）`)
+  }
 }
 
 // 获取风险颜色
@@ -396,12 +522,19 @@ const onGraphLoaded = () => {
 </script>
 
 <style scoped>
+/* 引入优雅的中文字体 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
 .drug-interaction-page {
   min-height: 100vh;
   background: #FEF9E6;
   color: #213547;
   padding: 40px 20px;
-  font-family: 'Avenir', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 .main-container {
@@ -415,10 +548,17 @@ const onGraphLoaded = () => {
 }
 
 .page-title {
-  font-size: 3rem;
+  font-size: 3.2rem;
   font-weight: 700;
   color: #597737;
-  letter-spacing: 2px;
+  letter-spacing: 3px;
+  line-height: 1.2;
+  margin: 0;
+  background: linear-gradient(135deg, #597737 0%, #8BAA6B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 2px 4px rgba(89, 119, 55, 0.1);
 }
 
 .intro-section {
@@ -427,12 +567,14 @@ const onGraphLoaded = () => {
 }
 
 .intro-text {
-  font-size: 1rem;
-  line-height: 1.8;
-  color: #213547;
+  font-size: 1.1rem;
+  line-height: 2;
+  color: #4a5568;
   text-align: center;
   max-width: 980px;
   margin: 0 auto;
+  font-weight: 400;
+  letter-spacing: 0.5px;
 }
 
 .section-card {
@@ -441,30 +583,70 @@ const onGraphLoaded = () => {
   border-radius: 24px;
 }
 
+/* 卡片标题样式优化 */
+:deep(.ant-card-head) {
+  border-bottom: 2px solid #e8e8e8;
+  padding: 0 24px;
+  min-height: 64px;
+}
+
+:deep(.ant-card-head-title) {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #2d3748;
+  letter-spacing: 0.5px;
+  padding: 16px 0;
+}
+
+:deep(.ant-tabs-tab) {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #4a5568;
+  transition: all 0.3s ease;
+}
+
+:deep(.ant-tabs-tab-active .ant-tabs-tab-btn) {
+  color: #597737;
+  font-weight: 600;
+}
+
 .search-tip {
   margin-top: 12px;
-  color: #6B7280;
+  color: #718096;
   line-height: 1.8;
+  font-size: 0.95rem;
+  font-weight: 400;
 }
 
 .search-result {
   border-left: 3px solid #8BAA6B;
   padding-left: 12px;
   margin-top: 14px;
+  background: linear-gradient(to right, #f8f9fa, #ffffff);
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
-.protein-sequence {
-  min-height: 250px;
-  overflow: auto;
-  font-family: 'Courier New', monospace;
-  background: #ffffff;
-  padding: 18px;
-  border-radius: 18px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.04);
+.search-result h6 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #2d3748;
+  margin: 0 0 10px 0;
+  letter-spacing: 0.3px;
 }
 
-.highlight {
-  background: rgba(138, 177, 113, 0.2);
+.search-result p {
+  font-size: 0.95rem;
+  color: #4a5568;
+  margin: 8px 0;
+  line-height: 1.7;
+  font-weight: 400;
+}
+
+.search-result small {
+  font-size: 0.9rem;
+  color: #718096;
 }
 
 .molecule-3d {
@@ -498,6 +680,13 @@ const onGraphLoaded = () => {
   z-index: 2;
 }
 
+:deep(.ant-tag) {
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 6px;
+}
+
 .knowledge-graph-wrapper {
   flex: 1;
   position: relative;
@@ -515,22 +704,25 @@ const onGraphLoaded = () => {
 
 .graph-footer {
   padding: 12px 16px;
-  background: rgba(89, 119, 55, 0.9);
+  background: rgba(89, 119, 55, 0.95);
   color: white;
   text-align: center;
   border-top: 1px solid rgba(255, 255, 255, 0.2);
   z-index: 2;
+  backdrop-filter: blur(10px);
 }
 
 .footer-text {
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 600;
   margin-bottom: 4px;
+  letter-spacing: 0.5px;
 }
 
 .footer-desc {
-  font-size: 13px;
-  opacity: 0.9;
+  font-size: 0.85rem;
+  opacity: 0.95;
+  font-weight: 400;
 }
 
 .feature-fusion {
@@ -553,6 +745,24 @@ const onGraphLoaded = () => {
   min-height: 360px;
 }
 
+.performance-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.performance-container .visualization-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 380px;
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 18px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.04);
+}
+
 .slider-container {
   padding: 18px;
   background: var(--surface);
@@ -565,6 +775,9 @@ const onGraphLoaded = () => {
   display: block;
   margin-bottom: 8px;
   font-weight: 500;
+  font-size: 0.95rem;
+  color: #4a5568;
+  letter-spacing: 0.3px;
 }
 
 .img-fluid {
@@ -606,14 +819,118 @@ const onGraphLoaded = () => {
   justify-content: space-between;
 }
 
+/* 表格字体优化 */
+:deep(.ant-table) {
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+:deep(.ant-table-thead > tr > th) {
+  font-weight: 600;
+  color: #2d3748;
+  font-size: 0.95rem;
+  letter-spacing: 0.3px;
+}
+
+:deep(.ant-table-tbody > tr > td) {
+  color: #4a5568;
+  font-size: 0.95rem;
+}
+
+/* Alert 组件字体优化 */
+:deep(.ant-alert-message) {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* Tag 组件字体优化 */
+:deep(.ant-tag) {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* 中间结果监控标题优化 */
+.visualization-container h6 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 16px;
+  letter-spacing: 0.5px;
+  line-height: 1.4;
+  position: relative;
+  padding-bottom: 12px;
+}
+
+.visualization-container h6::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #597737, #8BAA6B);
+  border-radius: 2px;
+}
+
+/* 特征融合动画卡片标题 */
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 8px;
+  letter-spacing: 0.3px;
+}
+
+.card-text {
+  font-size: 0.9rem;
+  color: #718096;
+  margin: 0;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+.highlight {
+  background: rgba(138, 177, 113, 0.2);
+  border-radius: 2px;
+  padding: 1px 3px;
+  font-weight: 500;
+  color: #2d3748;
+  transition: all 0.2s ease;
+}
+
+.highlight:hover {
+  background: rgba(138, 177, 113, 0.3);
+}
+
 /* 响应式设计 */
 @media (max-width: 768px) {
   .page-title {
-    font-size: 2rem;
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+  }
+  
+  .intro-text {
+    font-size: 1rem;
+    line-height: 1.8;
   }
   
   .section-card {
     padding: 16px;
+  }
+  
+  :deep(.ant-card-head-title) {
+    font-size: 1.1rem;
+  }
+  
+  .visualization-container h6 {
+    font-size: 0.95rem;
+    letter-spacing: 0.3px;
+  }
+  
+  .visualization-container h6::after {
+    width: 40px;
+    height: 2px;
   }
 }
 </style>

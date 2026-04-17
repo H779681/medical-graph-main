@@ -32,6 +32,9 @@
         <a-menu-item key="drug-interaction">
           <router-link to="/drug-interaction">交互预测</router-link>
         </a-menu-item>
+        <a-menu-item key="gene-expression">
+          <router-link to="/gene-expression">基因分析</router-link>
+        </a-menu-item>
       </a-menu>
     </a-layout-header>
     <a-layout-content class="content">
@@ -63,7 +66,8 @@ watch(
       '/graph': 'graph',
       '/pdb': 'pdb',
       '/drug-query': 'drug-query',
-      '/drug-interaction': 'drug-interaction'
+      '/drug-interaction': 'drug-interaction',
+      '/gene-expression': 'gene-expression'
     }
     selectedKeys.value = [pathMap[newPath] || 'home']
   },

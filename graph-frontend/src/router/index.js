@@ -108,6 +108,15 @@ const router = createRouter({
             }
         },
         {
+            path: '/gene-expression',
+            name: 'gene-expression',
+            component: () => import('../views/GeneExpressionView.vue'),
+            meta: {
+                title: '基因表达量分析',
+                requiresAuth: false
+            }
+        },
+        {
             path: '/:pathMatch(.*)*',
             name: 'not-found',
             component: () => import('../views/NotFoundView.vue'),

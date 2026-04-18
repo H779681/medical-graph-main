@@ -48,11 +48,6 @@
           <router-link to="/contact">联系我们</router-link>
         </a-menu-item>
       </a-menu>
-
-      <!-- 主题切换按钮 -->
-      <div class="theme-toggle-container">
-        <ThemeToggle />
-      </div>
     </a-layout-header>
     <a-layout-content class="content">
       <router-view></router-view>
@@ -66,7 +61,6 @@
 <script setup>
 import { ref, watch, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
-import ThemeToggle from '@/components/ThemeToggle.vue'
 import { useThemeStore } from '@/stores/themeStore'
 
 const route = useRoute()
@@ -125,13 +119,6 @@ onMounted(() => {
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
   letter-spacing: 0.5px;
   flex-shrink: 0;
-}
-
-/* 主题切换按钮容器 */
-.theme-toggle-container {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
 }
 
 .content {

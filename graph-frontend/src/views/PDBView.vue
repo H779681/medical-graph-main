@@ -1409,10 +1409,10 @@ export default {
   justify-content: space-between;
   align-items: center;
   padding: 16px 20px;
-  background: white;
+  background: var(--bg-primary); /* ✅ 修复：使用CSS变量 */
   border: 1px solid var(--border-gray);
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--shadow-sm);
 }
 
 .file-info-left {
@@ -1758,7 +1758,7 @@ export default {
 }
 
 .data-table thead {
-  background: linear-gradient(135deg, #1a1a2e 0%, #2C3E50 100%); /* 深青蓝表头 */
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--gray-800) 100%); /* ✅ 修复：使用CSS变量 */
   position: sticky;
   top: 0;
   z-index: 1;
@@ -1767,7 +1767,7 @@ export default {
 .data-table th {
   padding: 12px 8px;
   text-align: center;
-  color: white;
+  color: var(--text-inverse); /* ✅ 修复：使用CSS变量 */
   font-weight: 600;
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
@@ -1780,11 +1780,11 @@ export default {
 }
 
 .data-table tbody tr:nth-child(even) {
-  background: rgba(0, 170, 170, 0.05);
+  background: var(--bg-secondary); /* ✅ 修复：使用CSS变量 */
 }
 
 .data-table tbody tr:hover {
-  background: rgba(0, 170, 170, 0.12);
+  background: var(--primary-50); /* ✅ 修复：使用CSS变量 */
   transition: background 0.2s ease;
 }
 

@@ -132,8 +132,8 @@ onMounted(() => {
 }
 
 [data-theme="dark"] .theme-toggle-btn:hover {
-  background: rgba(61, 189, 176, 0.15);
-  border-color: rgba(61, 189, 176, 0.3);
+  background: var(--primary-50); /* ✅ 修复：使用CSS变量 */
+  border-color: var(--primary-100); /* ✅ 修复：使用CSS变量 */
 }
 
 /* 焦点状态 - 无障碍支持 */

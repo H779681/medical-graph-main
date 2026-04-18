@@ -179,14 +179,14 @@ const handleLogout = ()=>{
 }
 
 .admin-menu :deep(.ant-menu-item-selected) {
-  background: rgba(255, 255, 255, 0.25) !important;
-  color: white !important;
+  background: rgba(255, 255, 255, 0.25) !important; /* ✅ 保留：深色菜单需要半透明白色 */
+  color: white !important; /* ✅ 保留：深色菜单需要白色文本 */
   font-weight: 600;
 }
 
 .admin-menu :deep(.ant-menu-item:hover) {
-  background: rgba(255, 255, 255, 0.15) !important;
-  color: white !important;
+  background: rgba(255, 255, 255, 0.15) !important; /* ✅ 保留：深色菜单需要半透明白色 */
+  color: white !important; /* ✅ 保留：深色菜单需要白色文本 */
 }
 
 .admin-menu :deep(.ant-menu-item .anticon) {

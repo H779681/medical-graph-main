@@ -1,32 +1,44 @@
 // 按钮样式 - 融合"治愈感"与"严谨性"
 
 .ant-btn {
-  border-radius: var(--radius-sm);
-  transition: all var(--transition-fast);
+  border-radius: var(--radius-md);  // 统一使用中等圆角
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-sm);
 
   &-primary {
     background: var(--primary-color);
     border-color: var(--primary-color);
-    box-shadow: var(--shadow-sm);
     color: var(--text-inverse);
-
+    
     &:hover {
       background: var(--primary-light);
       border-color: var(--primary-light);
-      box-shadow: var(--shadow-medical);
-      transform: translateY(-1px);
+      box-shadow: var(--shadow-primary);
+      transform: translateY(-2px);
     }
-
+    
     &:active {
       background: var(--primary-dark);
       border-color: var(--primary-dark);
-      transform: translateY(0);
+      transform: translateY(0) scale(0.98);
     }
   }
 
   &-default {
-    border-color: var(--medical-gray);
+    border-color: var(--border-medium);
+    background-color: var(--bg-secondary);
+    
+    &:hover {
+      color: var(--primary-color);
+      border-color: var(--primary-color);
+      background-color: rgba(42, 157, 143, 0.08);
+      box-shadow: var(--shadow-sm);
+    }
+  }
 
+  &-dashed {
+    border-color: var(--border-medium);
+    
     &:hover {
       color: var(--primary-color);
       border-color: var(--primary-color);
@@ -34,35 +46,68 @@
     }
   }
 
-  &-dashed {
-    &:hover {
-      color: var(--primary-color);
-      border-color: var(--primary-color);
-    }
-  }
-
   &-text {
+    color: var(--primary-color);
+    
     &:hover {
-      color: var(--primary-color);
+      color: var(--primary-dark);
+      text-decoration: underline;
     }
   }
 
   &-link {
+    color: var(--primary-color);
+    
     &:hover {
-      color: var(--primary-color);
+      color: var(--primary-dark);
+      text-decoration: underline;
     }
   }
 }
 
-// 特殊按钮样式
+// 特殊按钮样式 - 统一配色方案
 .ant-btn-success {
   background: var(--accent-color);
   border-color: var(--accent-color);
-
+  box-shadow: var(--shadow-sm);
+  
   &:hover {
     background: var(--accent-light);
     border-color: var(--accent-light);
-    box-shadow: var(--shadow-healing);
+    box-shadow: var(--shadow-accent);
+    transform: translateY(-2px);
+  }
+  
+  &:active {
+    transform: translateY(0) scale(0.98);
+  }
+}
+
+.ant-btn-warning {
+  background: var(--warning-color);
+  border-color: var(--warning-color);
+  color: var(--text-inverse);
+  box-shadow: var(--shadow-sm);
+  
+  &:hover {
+    background: var(--warning-light);
+    border-color: var(--warning-light);
+    box-shadow: 0 4px 12px rgba(255, 183, 77, 0.25);
+    transform: translateY(-2px);
+  }
+}
+
+.ant-btn-error {
+  background: var(--error-color);
+  border-color: var(--error-color);
+  color: var(--text-inverse);
+  box-shadow: var(--shadow-sm);
+  
+  &:hover {
+    background: var(--error-light);
+    border-color: var(--error-light);
+    box-shadow: 0 4px 12px rgba(229, 115, 115, 0.25);
+    transform: translateY(-2px);
   }
 }
 
@@ -70,11 +115,12 @@
 .ant-btn-group {
   .ant-btn {
     &:not(:last-child) {
-      border-right-color: var(--medical-gray);
+      border-right-color: var(--border-medium);
     }
-
+    
     &:hover {
       z-index: 1;
+      transform: translateY(-1px);
     }
   }
 }

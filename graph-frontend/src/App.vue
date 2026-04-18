@@ -42,7 +42,7 @@
           <router-link to="/contact">联系我们</router-link>
         </a-menu-item>
       </a-menu>
-      
+
       <!-- 主题切换按钮 -->
       <div class="theme-toggle-container">
         <ThemeToggle />
@@ -168,7 +168,7 @@ onMounted(() => {
   .header {
     padding: 0 16px;
   }
-  
+
   .logo {
     font-size: 18px;
     margin-right: 16px;
@@ -179,9 +179,10 @@ onMounted(() => {
   .logo {
     font-size: 16px;
   }
-  
+
   .footer {
     padding: 16px 24px;
     font-size: var(--font-size-xs);
   }
 }
+</style>

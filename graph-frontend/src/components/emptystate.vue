@@ -44,7 +44,7 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(89, 119, 55, 0.08);
+  background: var(--primary-50);
   border-radius: 50%;
   margin-bottom: 24px;
   color: var(--primary-color);

@@ -431,22 +431,22 @@ export default {
 }
 
 .data-table tbody tr:hover {
-  background: rgba(89, 119, 55, 0.08);
+  background: var(--primary-50); /* ✅ 修复：使用CSS变量 */
   transition: all 0.3s ease;
   transform: scale(1.005);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--shadow-xs);
 }
 
 .table-approved .data-table tbody tr:hover {
-  background: rgba(82, 196, 26, 0.08);
+  background: var(--success-bg); /* ✅ 修复：使用CSS变量 */
 }
 
 .table-investigational .data-table tbody tr:hover {
-  background: rgba(24, 144, 255, 0.08);
+  background: var(--info-bg); /* ✅ 修复：使用CSS变量 */
 }
 
 .table-withdrawn .data-table tbody tr:hover {
-  background: rgba(255, 77, 79, 0.08);
+  background: var(--error-bg); /* ✅ 修复：使用CSS变量 */
 }
 
 .data-table tbody tr.clickable-row {

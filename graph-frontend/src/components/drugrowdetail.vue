@@ -208,7 +208,7 @@ export default {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(0, 0, 0, 0.6); /* ✅ 保留：遮罩层需要固定深色 */
   backdrop-filter: blur(4px);
   z-index: 9999;
   display: flex;
@@ -218,9 +218,9 @@ export default {
 }
 
 .detail-content {
-  background: white;
+  background: var(--bg-primary); /* ✅ 修复：使用CSS变量 */
   border-radius: 16px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--shadow-2xl);
   width: 90%; /* 占据屏幕90%宽度 */
   max-width: 1200px; /* 最大宽度与主表格相适应 */
   max-height: 85vh;
@@ -233,14 +233,14 @@ export default {
 
 /* 详情头部 */
 .detail-header {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
+  background: var(--primary-gradient); /* ✅ 修复：使用CSS变量 */
+  color: var(--text-inverse); /* ✅ 修复：使用CSS变量 */
   padding: 24px 32px;
   border-radius: 16px 16px 0 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--shadow-md);
 }
 
 .header-left {
@@ -584,3 +584,4 @@ export default {
     transform: translateY(-8px);
   }
 }
+</style>

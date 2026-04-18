@@ -1,17 +1,36 @@
-// 全局样式变量
+// 全局样式变量 - 统一配色方案
 @primary-color: #2A9D8F;  // 医疗青蓝（专业严谨）
+@primary-light: lighten(@primary-color, 15%);
+@primary-dark: darken(@primary-color, 15%);
+
 @accent-color: #81C784;  // 生命翠绿（治愈希望）
-@success-color: #52c41a;
-@warning-color: #faad14;
-@error-color: #f5222d;
+@accent-light: lighten(@accent-color, 15%);
+@accent-dark: darken(@accent-color, 15%);
+
+@success-color: #52c41a;  // 成功绿
+@success-light: lighten(@success-color, 15%);
+@success-dark: darken(@success-color, 15%);
+
+@warning-color: #faad14;  // 警告橙
+@warning-light: lighten(@warning-color, 15%);
+@warning-dark: darken(@warning-color, 15%);
+
+@error-color: #f5222d;  // 错误红
+@error-light: lighten(@error-color, 15%);
+@error-dark: darken(@error-color, 15%);
+
+@info-color: #1890ff;  // 信息蓝
+@info-light: lighten(@info-color, 15%);
+@info-dark: darken(@info-color, 15%);
+
 @font-size-base: 14px;
 @heading-color: rgba(0, 0, 0, 0.85);
 @text-color: rgba(0, 0, 0, 0.65);
 @text-color-secondary: rgba(0, 0, 0, 0.45);
 @disabled-color: rgba(0, 0, 0, 0.25);
-@border-radius-base: 4px;
-@border-color-base: #d9d9d9;
-@box-shadow-base: 0 2px 8px rgba(0, 0, 0, 0.15);
+@border-radius-base: 8px;  // 增加圆角，提升亲和力
+@border-color-base: @primary-light;  // 使用主色作为边框色
+@box-shadow-base: 0 2px 8px rgba(42, 157, 143, 0.15);  // 使用主色阴影
 
 // PDB解析界面所需的CSS变量
 :root {

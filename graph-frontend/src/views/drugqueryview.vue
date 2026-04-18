@@ -13,15 +13,14 @@
     <div class="search-section">
       <div class="search-bar">
         <a-input
-          v-model:value="inputValue"
-          placeholder="输入疾病名称或药物名称检索..."
-          class="search-input"
+          v-model:value="searchKeyword"
+          placeholder="搜索药物名称、DrugBank ID或靶点..."
           size="large"
           @pressEnter="handleSearch"
           @change="handleSearch"
         >
           <template #prefix>
-            <SearchOutlined style="color: rgba(0,0,0,.25)" />
+            <SearchOutlined :style="{ color: 'var(--text-tertiary)' }" />
           </template>
         </a-input>
         <a-button type="primary" size="large" @click="handleSearch" :loading="loading">

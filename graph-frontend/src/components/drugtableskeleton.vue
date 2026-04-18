@@ -116,7 +116,7 @@ export default {
 }
 
 .skeleton-row:nth-child(even) {
-  background: rgba(89, 119, 55, 0.02);
+  background: var(--bg-secondary);
 }
 
 .skeleton-cell {

@@ -60,7 +60,7 @@ watch(searchValue, (newValue) => {
 }
 
 :deep(.ant-input-search) {
-  background: white;
+  background: var(--bg-primary); /* ✅ 修复：使用CSS变量 */
 }
 
 :deep(.ant-tag) {

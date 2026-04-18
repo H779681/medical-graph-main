@@ -1,18 +1,35 @@
 # 医药知识图谱系统 - UI美化项目
 
-> 打造专业、自然、和谐的医疗数据可视化界面
+> 打造专业、自然、和谐的医疗数据可视化界面  
+> 🆕 **v5.0**: 生物医学知识发现平台升级
 
-![Version](https://img.shields.io/badge/version-4.0.0-2A9D8F)
-![Status](https://img.shields.io/badge/status-completed-success)
+![Version](https://img.shields.io/badge/version-5.0.0-2A9D8F)
+![Status](https://img.shields.io/badge/status-active-success)
 ![Last Updated](https://img.shields.io/badge/last%20updated-2026--04--18-blue)
 ![Theme](https://img.shields.io/badge/theme-Medical%20Teal-2A9D8F)
 ![Dark Mode](https://img.shields.io/badge/dark%20mode-HSL%20System-1A1D21)
+![BioMed](https://img.shields.io/badge/BioMed-Knowledge%20Graph-FF6B6B)
 
 ---
 
 ## 📋 项目概述
 
 本项目对医药知识图谱系统的前端界面进行了全面的美化优化，建立了完整的设计系统，提升了用户体验和视觉品质。
+
+### 🆕 v5.0 重大更新：生物医学知识发现平台
+
+**战略转型**: 从通用医药知识图谱系统升级为专注于**疾病、药物、基因、蛋白质、靶点**复杂关系网络的知识发现平台。
+
+**核心特性**:
+- 🔬 **五大核心实体**: Disease, Drug, Gene, Protein, Target
+- 🌐 **七种关键关系**: ENCODES, TARGETS, TREATS, ASSOCIATED_WITH, INTERACTS_WITH等
+- 🎨 **专业可视化**: D3.js力导向图，按类型区分颜色/形状/线型
+- 🔍 **智能搜索**: 支持实体类型过滤、多跳展开
+- 💡 **知识卡片**: 点击节点查看详细信息和关联统计
+
+**新增页面**: `/bio-graph` - 生物医学图谱探索
+
+详见: [BIO_MEDICAL_GRAPH_QUICKSTART.md](../BIO_MEDICAL_GRAPH_QUICKSTART.md)
 
 ### 核心目标
 
@@ -22,6 +39,7 @@
 - ✅ **流畅交互**: 精心设计的动画和过渡效果
 - ✅ **响应式设计**: 适配各种屏幕尺寸和设备
 - ✨ **主题切换**: 支持浅色/深色主题，自动跟随系统偏好（v3.0.0新增）
+- 🔬 **生物医学**: 聚焦基因-蛋白质-药物-疾病关系网络（v5.0新增）
 
 ---
 
@@ -38,7 +56,7 @@
 | **色相 (H)** | 174° | 174° | ✅ 保持一致 |
 | **饱和度 (S)** | 56% | 51% | ⬇️ 降低5% |
 | **明度 (L)** | 40% | 50% | ⬆️ 提高10% |
-| **HEX值** | `#2A9D8F` | `#4DB8AB` | 自动计算 |
+| **HEX값** | `#2A9D8F` | `#4DB8AB` | 自动计算 |
 | **语义** | 专业、冷静、信任 | 明亮、清晰 | 品牌一致 |
 
 **CSS变量**:
@@ -56,7 +74,7 @@
 | **色相 (H)** | 122° | 122° | ✅ 保持一致 |
 | **饱和度 (S)** | 39% | 36% | ⬇️ 降低3% |
 | **明度 (L)** | 64% | 70% | ⬆️ 提高6% |
-| **HEX值** | `#81C784` | `#9BD69E` | 自动计算 |
+| **HEX값** | `#81C784` | `#9BD69E` | 自动计算 |
 | **语义** | 温暖、治愈、希望 | 清新、明亮 | 情绪一致 |
 
 **CSS变量**:
@@ -146,6 +164,7 @@ graph-frontend/
 │   │   ├── InfoCard.vue               信息卡片
 │   │   └── ...
 │   ├── views/
+│   │   ├── BioMedicalGraphView.vue    🔬 生物医学图谱（v5.0新增）⭐
 │   │   ├── EntityView.vue             🔍 实体识别（已美化）
 │   │   ├── RelationView.vue           🔗 关系抽取（已美化）
 │   │   ├── KnowledgeView.vue          ⚙️ 知识更新（已美化）
@@ -155,9 +174,13 @@ graph-frontend/
 │   │   ├── GeneExpressionView.vue     🧬 基因分析（已优化）
 │   │   ├── DrugInteractionView.vue    💊 药物交互（已优化）
 │   │   └── ...
+│   ├── config/
+│   │   ├── entityConfig.js            🎨 实体类型配置（v5.0更新）
+│   │   └── relationConfig.js          🔗 关系类型配置（v5.0新增）
 │   └── main.js                        🔧 已导入设计系统
 │
 ├── 📚 文档
+│   ├── BIO_MEDICAL_GRAPH_QUICKSTART.md      🚀 生物医学图谱快速指南（v5.0新增）
 │   ├── THEME_SWITCHING_GUIDE.md       🌙 主题切换完整指南（v3.0.0新增）
 │   ├── THEME_QUICK_REFERENCE.md       ⚡ 主题切换快速参考（v3.0.0新增）
 │   ├── UI_BEAUTIFICATION_FINAL_REPORT.md      📊 完整美化报告

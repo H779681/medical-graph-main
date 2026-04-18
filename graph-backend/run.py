@@ -4,10 +4,15 @@ import logging
 from logging.handlers import RotatingFileHandler
 import os
 import requests
+from dotenv import load_dotenv
 from app.config import Config
-from app.routes import statistics, graph
+from app.routes import statistics, graph, biomedical_graph
 from app.api import entity_recognition, relation_extraction, knowledge_update, drug_api
 from app.services.neo4j_service import Neo4jService
+
+# 加载环境变量（必须在Config导入之前）
+load_dotenv()
+
 
 def setup_logger(app):
     """配置日志记录器"""
@@ -49,6 +54,7 @@ def create_app():
     # 注册蓝图
     app.register_blueprint(statistics.bp)
     app.register_blueprint(graph.bp, url_prefix='/api/graph')
+    app.register_blueprint(biomedical_graph.bp)  # 注册生物医学图谱API
     app.register_blueprint(entity_recognition.bp, url_prefix='/api/entity')
     app.register_blueprint(relation_extraction.bp, url_prefix='/api/relation')
     app.register_blueprint(knowledge_update.bp, url_prefix='/api/knowledge')
@@ -68,7 +74,8 @@ def create_app():
                 'entity_recognition': '/api/entity',
                 'relation_extraction': '/api/relation',
                 'knowledge_update': '/api/knowledge',
-                'drugs': '/api/drugs'
+                'drugs': '/api/drugs',
+                'biomedical_graph': '/api/graph'
             }
         })
     

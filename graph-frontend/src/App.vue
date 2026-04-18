@@ -11,21 +11,24 @@
         <a-menu-item key="home">
           <router-link to="/">首页</router-link>
         </a-menu-item>
-        <a-menu-item key="entity">
-          <router-link to="/entity">实体识别</router-link>
+        <a-menu-item key="bio-graph">
+          <router-link to="/bio-graph">生物医学图谱</router-link>
         </a-menu-item>
-        <a-menu-item key="relation">
-          <router-link to="/relation">关系抽取</router-link>
-        </a-menu-item>
-        <a-menu-item key="knowledge">
-          <router-link to="/knowledge">知识更新</router-link>
-        </a-menu-item>
-        <a-menu-item key="graph">
-          <router-link to="/graph">知识图谱</router-link>
-        </a-menu-item>
-        <a-menu-item key="pdb">
-          <router-link to="/pdb">PDB解析</router-link>
-        </a-menu-item>
+        
+        <!-- 知识图谱管理下拉菜单 -->
+        <a-sub-menu key="knowledge-management">
+          <template #title>知识图谱管理</template>
+          <a-menu-item key="ner">
+            <router-link to="/knowledge/ner">实体识别</router-link>
+          </a-menu-item>
+          <a-menu-item key="relation-extraction">
+            <router-link to="/knowledge/relation-extraction">关系抽取</router-link>
+          </a-menu-item>
+          <a-menu-item key="knowledge-update">
+            <router-link to="/knowledge/update">知识更新</router-link>
+          </a-menu-item>
+        </a-sub-menu>
+        
         <a-menu-item key="drug-query">
           <router-link to="/drug-query">药物查询</router-link>
         </a-menu-item>
@@ -34,6 +37,9 @@
         </a-menu-item>
         <a-menu-item key="gene-expression">
           <router-link to="/gene-expression">基因分析</router-link>
+        </a-menu-item>
+        <a-menu-item key="pdb">
+          <router-link to="/pdb">PDB解析</router-link>
         </a-menu-item>
         <a-menu-item key="about">
           <router-link to="/about">关于我们</router-link>
@@ -74,14 +80,14 @@ watch(
     // 根据路径设置选中的菜单项
     const pathMap = {
       '/': 'home',
-      '/entity': 'entity',
-      '/relation': 'relation',
-      '/knowledge': 'knowledge',
-      '/graph': 'graph',
-      '/pdb': 'pdb',
+      '/bio-graph': 'bio-graph',
+      '/knowledge/ner': 'ner',
+      '/knowledge/relation-extraction': 'relation-extraction',
+      '/knowledge/update': 'knowledge-update',
       '/drug-query': 'drug-query',
       '/drug-interaction': 'drug-interaction',
       '/gene-expression': 'gene-expression',
+      '/pdb': 'pdb',
       '/about': 'about',
       '/contact': 'contact'
     }

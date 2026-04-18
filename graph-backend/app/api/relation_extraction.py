@@ -28,10 +28,8 @@ def extract_relations():
         # 处理关系数据，确保与前端配置一致
         processed_relations = []
         for relation in relations:
-            # 确保关系类型与前端配置一致
-            relation_type = relation['type'].lower()
-            # if relation_type not in text_processor.relation_types:
-            #     continue
+            # 确保关系类型转换为大写，与前端配置保持一致
+            relation_type = relation['type'].upper()
                 
             # 构建符合前端展示格式的关系数据
             processed_relation = {
@@ -46,7 +44,7 @@ def extract_relations():
                     'info': relation['target']['info']
                 },
                 'type': relation_type,
-                'properties': relation['properties']
+                'properties': relation.get('properties', {})
             }
             processed_relations.append(processed_relation)
         

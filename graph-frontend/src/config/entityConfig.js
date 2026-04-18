@@ -1,131 +1,89 @@
-// 实体类型配置
+// 实体类型配置 - 生物医学知识发现平台核心实体
 export const entityTypes = {
   Disease: {
     name: '疾病',
-    color: 'red'
-  },
-  Symptom: {
-    name: '症状',
-    color: 'orange'
+    color: '#E57373', // 红色
+    shape: 'circle',
+    size: 25
   },
   Drug: {
-    name: '药品',
-    color: 'green'
+    name: '药物',
+    color: '#66BB6A', // 绿色
+    shape: 'rect',
+    size: 22
   },
-  Food: {
-    name: '食物',
-    color: 'blue'
+  Gene: {
+    name: '基因',
+    color: '#4FC3F7', // 蓝色
+    shape: 'diamond',
+    size: 20
   },
-  Check: {
-    name: '检查',
-    color: 'purple'
+  Protein: {
+    name: '蛋白质',
+    color: '#FFB74D', // 橙色
+    shape: 'triangle',
+    size: 20
   },
-  Department: {
-    name: '科室',
-    color: 'cyan'
-  },
-  Producer: {
-    name: '生产商',
-    color: 'magenta'
+  Target: {
+    name: '靶点',
+    color: '#BA68C8', // 紫色
+    shape: 'star',
+    size: 18
   }
 }
 
-// 关系类型配置
+// 关系类型配置 - 生物医学核心关系示例
 export const relationTypes = {
-  belongs_to: {
-    name: '属于',
-    color: 'blue',
-    sourceType: ['Disease'],
-    targetType: ['Department']
-  },
-  has_symptom: {
-    name: '有症状',
-    color: 'orange',
-    sourceType: ['Disease'],
-    targetType: ['Symptom']
-  },
-  has_drug: {
-    name: '有药品',
-    color: 'green',
-    sourceType: ['Disease'],
-    targetType: ['Drug']
-  },
-  has_food: {
-    name: '有食物',
-    color: 'cyan',
-    sourceType: ['Disease'],
-    targetType: ['Food']
-  },
-  has_check: {
-    name: '有检查',
-    color: 'purple',
-    sourceType: ['Disease'],
-    targetType: ['Check']
-  },
-  produced_by: {
-    name: '生产商',
-    color: 'magenta',
-    sourceType: ['Drug'],
-    targetType: ['Producer']
-  },
-  drugs_of: {
+  treats: {
     name: '治疗',
-    color: 'green',
+    color: '#66BB6A',
     sourceType: ['Drug'],
     targetType: ['Disease']
   },
-  recommand_drug: {
-    name: '推荐用药',
-    color: 'green',
-    sourceType: ['Disease'],
-    targetType: ['Drug']
+  targets: {
+    name: '靶向',
+    color: '#BA68C8',
+    sourceType: ['Drug'],
+    targetType: ['Target']
   },
-  recommand_eat: {
-    name: '推荐食用',
-    color: 'cyan',
-    sourceType: ['Disease'],
-    targetType: ['Food']
-  },
-  need_check: {
-    name: '需要检查',
-    color: 'purple',
-    sourceType: ['Disease'],
-    targetType: ['Check']
-  },
-  no_eat: {
-    name: '忌食',
-    color: 'red',
-    sourceType: ['Disease'],
-    targetType: ['Food']
-  },
-  do_eat: {
-    name: '宜食',
-    color: 'green',
-    sourceType: ['Disease'],
-    targetType: ['Food']
-  },
-  common_drug: {
-    name: '常用药',
-    color: 'green',
-    sourceType: ['Disease'],
-    targetType: ['Drug']
-  },
-  acompany_with: {
-    name: '并发',
-    color: 'orange',
-    sourceType: ['Disease'],
+  associated_with: {
+    name: '关联',
+    color: '#E57373',
+    sourceType: ['Gene'],
     targetType: ['Disease']
+  },
+  encodes: {
+    name: '编码',
+    color: '#FFB74D',
+    sourceType: ['Gene'],
+    targetType: ['Protein']
+  },
+  interacts_with: {
+    name: '相互作用',
+    color: '#4FC3F7',
+    sourceType: ['Protein'],
+    targetType: ['Protein']
   }
 }
 
-// 获取实体类型名称
+// 获取实体类型中文名称
 export const getEntityTypeName = (type) => {
   return entityTypes[type]?.name || type
 }
 
 // 获取实体类型颜色
 export const getEntityTypeColor = (type) => {
-  return entityTypes[type]?.color || 'default'
+  return entityTypes[type]?.color || '#999'
+}
+
+// 获取实体类型形状
+export const getEntityTypeShape = (type) => {
+  return entityTypes[type]?.shape || 'circle'
+}
+
+// 获取实体类型大小
+export const getEntityTypeSize = (type) => {
+  return entityTypes[type]?.size || 20
 }
 
 // 获取关系类型名称
@@ -135,7 +93,7 @@ export const getRelationTypeName = (type) => {
 
 // 获取关系类型颜色
 export const getRelationTypeColor = (type) => {
-  return relationTypes[type]?.color || 'default'
+  return relationTypes[type]?.color || '#999'
 }
 
 // 获取关系类型的源实体类型
@@ -146,4 +104,4 @@ export const getRelationSourceTypes = (type) => {
 // 获取关系类型的目标实体类型
 export const getRelationTargetTypes = (type) => {
   return relationTypes[type]?.targetType || []
-} 
+}

@@ -117,6 +117,43 @@ const router = createRouter({
             }
         },
         {
+            path: '/bio-graph',
+            name: 'bio-graph',
+            component: () => import('../views/BioMedicalGraphView.vue'),
+            meta: {
+                title: '生物医学图谱',
+                requiresAuth: false
+            }
+        },
+        // 知识图谱管理路由
+        {
+            path: '/knowledge/ner',
+            name: 'knowledge-ner',
+            component: () => import('../views/knowledge/NERView.vue'),
+            meta: {
+                title: '实体识别 - 知识图谱管理',
+                requiresAuth: false
+            }
+        },
+        {
+            path: '/knowledge/relation-extraction',
+            name: 'knowledge-relation-extraction',
+            component: () => import('../views/knowledge/RelationExtractionView.vue'),
+            meta: {
+                title: '关系抽取 - 知识图谱管理',
+                requiresAuth: false
+            }
+        },
+        {
+            path: '/knowledge/update',
+            name: 'knowledge-update',
+            component: () => import('../views/knowledge/KnowledgeUpdateView.vue'),
+            meta: {
+                title: '知识更新 - 知识图谱管理',
+                requiresAuth: false
+            }
+        },
+        {
             path: '/contact',
             name: 'contact',
             component: () => import('../views/ContactView.vue'),
